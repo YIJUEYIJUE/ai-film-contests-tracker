@@ -1128,8 +1128,8 @@
    "label": "核对更正"
   },
   "recvs8rH4WUeSB": {
-   "text": "档位：Late Deadline（末档，原文标注 Final opportunity）；同级递进 Early Bird 09-30 → Regular 11-15 → **Late 2026-12-20**。渠道差异：官网 12-20、FilmFreeway 仍写 12-01，**走 FF 须 12-01 前交**。",
-   "label": "核对更正"
+   "text": "档位：The Prompt 整体单一末档。截止 2026-12-20 → 2026-12-01。FilmFreeway Dates & Deadlines 只有 Earlybird 07-14 / Regular 09-01 / Late 12-01，之后为通知 2027-01-15 与活动 02-05；官网无延期公告。原 12-20 无来源，属旧值残留。",
+   "label": "截止日修正"
   },
   "reczz28HJWV1H4Au": {
    "text": "档位：Submissions Close（单一末档，无分档）；赛道：全部类别同档。官网 Timeline 原文 2026-12-20；原 11-20 来自 AKOOL 自家未更新的发布博客。",
@@ -1176,16 +1176,16 @@
    "label": "日期订正"
   },
   "recvtIfhUxwJGQ": {
-   "text": "档位：最终档（投奖平台 12 档末档）；赛道：全类别；**旧 2027-05-27 → 新 2027-05-26**。原 05-27 取自 Festhome Extended 档，2026-10-29 实测该页 200 但跳回 festhome.com 首页、渠道失效；投奖页（id 619）实测末档 05-26，FilmFreeway 页末档 05-06，取可用渠道中最晚档 05-26。",
-   "label": "截止提前 1 天"
+   "text": "档位：拉加里加 Final Deadline 2。截止 2027-05-26 → 2027-05-06。FF 十一档末档 05-06，06-01 才通知、06-02 办活动；原值晚于末档 20 天。",
+   "label": "截止日修正"
   },
   "reczz28OZeQEbLB4": {
    "text": "档位：Late（FilmFreeway 唯一末档）；赛道：全部 8 个类别同档；**旧 2026-10-20 → 新 2026-11-04**。FF 页 2026-10-29 渲染实测：Opening 08-20 / Earlybird 09-09 / Regular 09-30 / **Late 11-04** / 通知 11-06 / 活动 11-13，页面有 Submit Now；此前 10-20 为第三方旧档（当日 FF 403 反爬，未取到原表）。",
    "label": "延期 15 天"
   },
   "recvtIfhUxTdGk": {
-   "text": "档位：投奖代投末档「Early Bird 10」；赛道：全类别；**旧 2027-06-10 → 新 2027-06-09**。原 06-10 取自 Festhome Extended，2026-10-29 实测 Festhome 三个 URL 均跳回首页、渠道失效；现存 FilmFreeway（末档 05-20）与投奖代投（末档 06-09），按「多档取最晚」取 06-09，说明已改为双渠道分列并标「走 FF 须 05-20 前交」。",
-   "label": "截止提前 1 天"
+   "text": "档位：奥洛特 Extended Deadline 2。截止 2027-06-09 → 2027-05-20。FF 末档 05-20，06-16 才通知；原值晚于末档 20 天。",
+   "label": "截止日修正"
   },
   "reczz28MYyZBMa7c": {
    "text": "档位：Extended（FilmFreeway 末档）；赛道：四个类别同档；**旧 2026-10-20 → 新 2026-10-21**。FF 页渲染另有 Extended 10-21（官网只写 Close Oct 20），按多档取最晚采用 10-21；状态仍为已截止。",
@@ -1254,6 +1254,26 @@
   "reczz28QukpzCXUw": {
    "text": "档位：**单一档**（Flick 未设早鸟/常规分档）；赛道：**AI 短片单元（1–20 分钟）**，与 AI 长片、AI 动画、竖屏剧等其它单元互不影响；旧值 2026-12-15 → 新值 **2027-01-15**。依据：官网 flick.art/festival 顶部横幅实测「SUBMIT BY 1.15.2027」，全页未出现 12.15；原 12-15 来自早期首页摘要，与现行口径不符。官网只给日期未给时刻，字段按北京 23:59 记。",
    "label": "修正"
+  },
+  "recvtIfhUxNrgd": {
+   "text": "档位：走向荒野 末档 Paths of Glory。截止 2027-04-23 → 2027-04-01。FilmFreeway 十档（Godfather 06-03 起）末档 04-01，04-27 为通知日、04-28 为活动日；原值把通知周误当截止。",
+   "label": "截止日修正"
+  },
+  "recvtIfhUxDfLQ": {
+   "text": "档位：独立电影之家 Final Deadline。截止 2027-06-16 → 2027-05-28。FF 十档末档 05-28，06-22 才通知；原值晚于末档 19 天。",
+   "label": "截止日修正"
+  },
+  "recvsoUlbA5dMy": {
+   "text": "档位：JIFF 世界AI电影竞赛 Final deadline。截止 2026-12-05 → 2026-12-19。FF 档期 Opening 02-27 / Early Bird 08-15 / Regular 09-15 / Late 10-15 / Extended 11-15 / Final 12-19，通知 12-21；官网通稿写的 12-15 早于平台末档。",
+   "label": "截止日修正"
+  },
+  "reczz28NIVALZyg1": {
+   "text": "档位：Berlin Gate 单一档。截止 2026-11-30 → 2026-11-21。Festhome 页明示 Call for entries 07-23 → Festival closed 11-21，通知 12-21、活动 2027-01-24；原 11-30 无来源，已按平台关闭日改并翻「已截止」。",
+   "label": "截止日修正"
+  },
+  "recvsoUlbAwipc": {
+   "text": "档位：LAAIMPA 月度批次（非年度单档）。原 2026-12-20 为 12 月批次；官网首页横幅「SUBMISSIONS CLOSED UNTIL NEW YEAR 2027」，批次暂停收片，截止清空、状态改「待公布」，2027 年恢复后重排。",
+   "label": "暂停收片"
   }
  },
  "cycle_status": {
