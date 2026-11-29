@@ -3330,11 +3330,11 @@
    "地区": "全球·线上",
    "类别": "AI视频大赛（平台/工具）",
    "官网": "https://fairground.tv/creator/fairground-animation-imagination",
-   "投递链接": "https://portal.fairground.tv",
+   "投递链接": "https://fairground.tv/creator/fairground-animation-imagination",
    "报名费": "免费（参赛者另可领 10,000 CapCut 免费积分）",
    "最高奖金": "$4,000（三类别各 1 名；另设 Best of CapCut $3,000，总奖池 $15,000）",
    "赛事说明": "Fairground（创作者平台）与 CapCut 联合的动画短片竞赛，2026 年首届，硬性要求用 CapCut 产品创作，总奖池 1.5 万美元。\n【档期】2026-11-04 启动；**截止 2026-12-01 23:59 PST（北京 2026-12-02 15:59，单一截档）**；入围 2026-12-04 公布；**获奖 2026-12-10 公布**。\n【三个竞赛类别，各 $4,000】① Family Friendly Stories（合家欢／暖心／奇幻）；② Saturday Morning Cartoons（经典周六晨间动画的鲜活角色与冒险）；③ Past Your Bedtime（更怪、更实验、更成人的叙事，内容尺度须在 TV-14 以内）。另设 **Best of CapCut 奖 $3,000**：任何用 CapCut 制作的影片都可单独参评，不占主竞赛名额。\n【规格】时长 **≥3 分钟**；.mp4 或 .mov；1920×1080；H.264 或 ProRes；10 Mbps；23.976/24/25/29.97/30 fps；AAC 48kHz 立体声；音乐须原创或已清权。\n【硬门槛】① 必须用**任一 CapCut 产品**（如 CapCut Video Studio）创作，并**保留创作证据**（截图或 Loom 录屏），入选获奖可能被要求验证工作流；② 原创，不得含未授权 IP 与商标（含品牌标识）。技术规格为\"强烈建议\"而非硬性淘汰项，但明显不符会影响评审。\n【费用】免费；参赛者可领 **10,000 CapCut 免费积分**（在 Fairground Portal 对应机会页填表，1–2 个工作日到账）。\n【奖项与分成】三类别各 **$4,000**＋Best of CapCut **$3,000**，合计 **$15,000**；未获奖作品仍可进入分成计划——入选其分发平台可获得作品产生收入的 **50%**。\n【投稿】Fairground Portal（portal.fairground.tv）进入对应机会页提交；社媒需 @CapCut（Instagram），X 上 @CapCut 与 @fairground_tv。\n【资格】全球创作者，个人或团队，无年龄与地域限制（按页面未设限）。",
-   "计划备注": "2026-11-20 查证·来源：Fairground 官方活动页 fairground.tv/creator/fairground-animation-imagination（含 Timeline、Technical Specifications、Prizes 全文）。\n时区：官方写 Tuesday, December 1 at 11:59PM PST，换算北京为 12-02 15:59；按 12-01 记会误判成已截止，务必用 12-02。\n动画专项：真人写实不符，三类别都要求动画表达；Past Your Bedtime 有 TV-14 尺度上限。\nCapCut 工具绑定 + 创作证据留存是硬要求，纯用其它工具生成再剪辑不合规。\nBest of CapCut 是独立赛道，非动画作品也可投（只要是 CapCut 制作），相当于多一次机会。",
+   "计划备注": "2026-11-20 查证·来源：Fairground 官方活动页 fairground.tv/creator/fairground-animation-imagination（含 Timeline、Technical Specifications、Prizes 全文）。\n时区：官方写 Tuesday, December 1 at 11:59PM PST，换算北京为 12-02 15:59；按 12-01 记会误判成已截止，务必用 12-02。\n动画专项：真人写实不符，三类别都要求动画表达；Past Your Bedtime 有 TV-14 尺度上限。\nCapCut 工具绑定 + 创作证据留存是硬要求，纯用其它工具生成再剪辑不合规。\nBest of CapCut 是独立赛道，非动画作品也可投（只要是 CapCut 制作），相当于多一次机会。\n\n【2026-11-29 链接体检】原投递入口 portal.fairground.tv 报 Cloudflare 525（SSL handshake failed），已无法打开；改为活动页作为投递入口（真实浏览器实测标题 Fairground Animation Imagination 正常），报名表仍在页面内的 Portal 链接，若届时 portal 恢复可继续走原路径。",
    "是否需要投递": "待定",
    "是否已投": "否"
   },
