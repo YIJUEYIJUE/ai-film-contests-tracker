@@ -1,6 +1,6 @@
 {
- "snapshot": "2026-11-29",
- "built": "2026-11-29 23:48",
+ "snapshot": "2026-11-30",
+ "built": "2026-11-30 00:06",
  "trackedSince": "2026-10-14",
  "siteUrl": "https://yijueyijue.github.io/ai-film-contests-tracker",
  "contests": [
@@ -2713,9 +2713,9 @@
    "mark": "caution",
    "verified": "ok",
    "verifyNote": "活动页标「2026-09-15 ~ 2026-11-30」并显示截稿倒计时，与字段一致（2026-11-20 核对）",
-   "opened": null,
+   "opened": "2026-09-01",
    "tracked": "2026-10-21",
-   "added": null,
+   "added": "2026-09-01",
    "changes": []
   },
   {
@@ -3053,7 +3053,7 @@
    "name": "澳门青年AIGC短片创作大赛 2026",
    "grade": "C",
    "deadline": "2026-11-29",
-   "status": "open",
+   "status": "closed",
    "organizer": "澳门特别行政区政府劳工事务局（中联办教育与青年部指导；澳门青年发展服务中心承办）",
    "region": "中国澳门",
    "category": "AI视频大赛（平台/工具）",
@@ -3436,9 +3436,9 @@
    "mark": "caution",
    "verified": "ok",
    "verifyNote": "官网截止语境含该日期 2027-03-20，与字段一致（2026-11-20 批量核对）",
-   "opened": null,
+   "opened": "2026-11-01",
    "tracked": "2026-11-12",
-   "added": null,
+   "added": "2026-11-01",
    "changes": []
   },
   {
