@@ -1,6 +1,6 @@
 {
  "$comment": "数据修正层：records[rid].fix 覆盖原始记录；change_reasons[rid]={text,label} 解释截止日变动（label 替代「待公布」四个字）；cycle_status[rid]=ended 表示本届已结束、下届未公布，默认列表不显示，标「本届已结束」；rolling 表示常年滚动，标「常年开放」。",
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "records": {
   "recvs8rH4WHCdI": {
    "verify": {
@@ -1005,6 +1005,12 @@
    "verify": {
     "level": "warn",
     "note": "官网 wuch.gov.cn 该文返回 403（防爬），curl/无头均无法读取，截止 2026-12-01 沿用原通告，建议人工浏览器复核（2026-11-28 抽样核对）"
+   }
+  },
+  "reczz28fVcwyz4fN": {
+   "verify": {
+    "level": "ok",
+    "note": "官方海报与石景山科委发布稿载明 11-29 10:00 开征、2027-01-31 24:00 截稿、3-15 公布入围、45 万名次奖（影视 15 万）＋5 万过程激励，与字段一致（2026-11-29 核对）"
    }
   }
  },
