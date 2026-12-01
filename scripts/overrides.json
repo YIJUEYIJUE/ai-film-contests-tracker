@@ -1,1299 +1,1299 @@
 {
- "$comment": "数据修正层：records[rid].fix 覆盖原始记录；change_reasons[rid]={text,label} 解释截止日变动（label 替代「待公布」四个字）；cycle_status[rid]=ended 表示本届已结束、下届未公布，默认列表不显示，标「本届已结束」；rolling 表示常年滚动，标「常年开放」。",
- "updated": "2026-11-30",
- "records": {
-  "recvs8rH4WHCdI": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvs8rH4Wv3HE": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvs8rH4W5HMd": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvs8rH4W5y8x": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvs8rH4WzdJb": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvs8rH4WGwJt": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvsoUlbAsYvb": {
-   "verify": {
-    "level": "ok",
-    "note": "官网：9/30 截止；Grand Prix €5,000 / 最佳剧本 €3,000 / 伦理奖 €2,000；免费"
-   }
-  },
-  "recvsoUlbAe39Z": {
-   "verify": {
-    "level": "ok",
-    "note": "官网：Extended 截止 10/6；DIG 单元 $90"
-   }
-  },
-  "recvsoUlbAAymC": {
-   "verify": {
-    "level": "fixed",
-    "note": "原表写 $15–25，官网提交页为 €30，已更正"
-   },
-   "fix": {
-    "报名费": "€20–30（官网提交页：多数类别 €30，Art Image €20 / Art Motion €25）"
-   }
-  },
-  "recvsoUlbAgiAy": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvsoUlbA5dMy": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvsoUlbA2pih": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvsoUlbAKSmG": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvsttZ6S4HVM": {
-   "verify": {
-    "level": "ok",
-    "note": "官网：9/30 23:59 截止；特等奖 1 万；仅限全国高校学生"
-   }
-  },
-  "recvstzYwt5n69": {
-   "verify": {
-    "level": "ok",
-    "note": "官网：征稿 8/7–10/8；须配中英文字幕"
-   }
-  },
-  "recvstzYwt6Cq7": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtfEhTa9DSo": {
-   "verify": {
-    "level": "warn",
-    "note": "官网为公众号文章，非独立官网"
-   }
-  },
-  "recvtfF8uWWHom": {
-   "verify": {
-    "level": "warn",
-    "note": "官网为公众号文章，非独立官网"
-   }
-  },
-  "recvtfF8uXyEg6": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtfH7oajt4R": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtfH7oaEavi": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtfIGJMj3yu": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtDiykKO885": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtI1g1akRv7": {
-   "verify": {
-    "level": "ok",
-    "note": "官网：Late 9/30；短片 Late $80；约 $40,000 现金+实物"
-   }
-  },
-  "recvtIdz2uOMw3": {
-   "verify": {
-    "level": "warn",
-    "note": "原官网已无法访问，暂未找到官方发布渠道；截止日未经官方确认，投递前请先联系主办方核实"
-   },
-   "fix": {
-    "报名费": "免费"
-   }
-  },
-  "recvtIdz2ub9FF": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtIfhUwx9ep": {
-   "verify": {
-    "level": "ok",
-    "note": "FF 页 Extended Deadline 2027-04-14、通知 04-15、活动 2027-04-23~25（莫斯科），与字段一致；设 Best AI-generated Film 类别（2026-11-28 抽样核对）"
-   }
-  },
-  "recvtIfhUxEEFV": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtIfhUxNrgd": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtIfhUxzGFs": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtIfhUxeJyf": {
-   "verify": {
-    "level": "ok",
-    "note": "投奖页面列 11 档，最终2 档 2027-04-01（通知 04-06、影展 04-07~08），与字段一致（2026-11-28 抽样核对）"
-   }
-  },
-  "recvtIfhUxWnsd": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtIfhUxT7ot": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtIfhUx1uBc": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtIfhUxetUP": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtIfhUxbnBx": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtIfhUxDfLQ": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtIfhUxOeoL": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvwdOf2TZcQy": {
-   "verify": {
-    "level": "ok",
-    "note": "官网：9/30 23:59 BST；BFI IMAX 首映 10/22"
-   }
-  },
-  "recvwdOgLtBo6Z": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvwdOgLt4pwH": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvwdOiiAc7yS": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvwdOiiA14HU": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvwdOiiAUf1e": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvwdOjSliprn": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvsoUlbAGggQ": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtfIGJMaAE5": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvsoUlbAwipc": {
-   "verify": {
-    "level": "ok",
-    "note": "官网原文与截止日一致（2026-09-29 核对）"
-   }
-  },
-  "recvtDiykKNkWh": {
-   "verify": {
-    "level": "warn",
-    "note": "投递链接指向 2024 年那一届（2024-11-10 截止），第 3 届截止日待核实"
-   }
-  },
-  "recvtDiykKKUZ1": {
-   "verify": {
-    "level": "warn",
-    "note": "链接是 Curious Refuge 赛事总列表页，只显示往届赛事；本届规则页需人工确认"
-   }
-  },
-  "recvtDiykK3uZg": {
-   "verify": {
-    "level": "warn",
-    "note": "链接是 Curious Refuge 赛事总列表页，只显示往届赛事；本届规则页需人工确认"
-   }
-  },
-  "recvsoUlbAPORa": {
-   "verify": {
-    "level": "warn",
-    "note": "基金页已跳转到 Runway Studios 首页，请确认是否仍在接收申请"
-   }
-  },
-  "recvsttZ6Scqgu": {
-   "verify": {
-    "level": "warn",
-    "note": "活动页跳转到 PixVerse 首页，活动页可能已下线，请在 App 内确认"
-   }
-  },
-  "recvs8rH4W0X0x": {
-   "fix": {
-    "投递链接": "https://hokkaido-movie.com/"
-   },
-   "verify": {
-    "level": "fixed",
-    "note": "官网写明报名平台为 Festhome（英文表单）/ 日文表单；投递链接已改为官网入口"
-   }
-  },
-  "recvs8rH4WkbdM": {
-   "verify": {
-    "level": "warn",
-    "note": "官网仍是第二届内容；10/20 以抖音专区「瓦卡奖VACAT第三届」公告为准"
-   }
-  },
-  "recvwdOf2TMJyj": {
-   "verify": {
-    "level": "warn",
-    "note": "官网查不到 9/30；页面出现 10/31 与 11/3（活动日），截止日待核实"
-   }
-  },
-  "recvtfIGJM4hhb": {
-   "verify": {
-    "level": "warn",
-    "note": "官网 aitalentsfest.com 仍停在上一季（Season 02）页面，未更新至新周期；2027 档期以 FilmFreeway 官方页为唯一依据（2026-11-16 复核：Opening 10-15 / Earlybird 11-10 / Regular 12-02 / Late 12-27 / Extended 01-20 / Hurry Up 02-14 / Important 03-10 / Firm 04-04 / 通知 04-11 / 活动 04-20），投递前请以 FF 页当前状态为准。"
-   }
-  },
-  "recvwdOgLtHBmR": {
-   "fix": {
-    "投递链接": "mailto:aixaq2026@163.com"
-   },
-   "verify": {
-    "level": "fixed",
-    "note": "邮箱投稿：aixaq2026@163.com"
-   }
-  },
-  "recvwdOiiA2jTV": {
-   "fix": {
-    "投递链接": "mailto:3113907798@qq.com"
-   },
-   "verify": {
-    "level": "fixed",
-    "note": "邮箱投稿：3113907798@qq.com"
-   }
-  },
-  "recvstzYwty6nP": {
-   "verify": {
-    "level": "warn",
-    "note": "长期活动，未公布截止日"
-   }
-  },
-  "reczz28bfb7sNnk5": {
-   "verify": {
-    "level": "ok",
-    "note": "截止 2026-11-27 23:59 已过，状态改「已截止」并补整体关闭口径；后续 12 月公示、2027-01-28 首尔总决赛（2026-11-28 核对）"
-   }
-  },
-  "reczz28PlOjQHqV6": {
-   "verify": {
-    "level": "ok",
-    "note": "活动页标「2026-09-15 ~ 2026-11-30」并显示截稿倒计时，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28P1dudU1Mw": {
-   "verify": {
-    "level": "ok",
-    "note": "官网写「Closing December 15 2026, 7:00 AM CST」，与字段日期一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28bfbFimBek": {
-   "verify": {
-    "level": "ok",
-    "note": "官网 Key dates 写「Dec 14 Deadline」，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28HJWV1H4Au": {
-   "verify": {
-    "level": "ok",
-    "note": "官网活动页含截止日 2026-12-20，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28bfbHZHAqk": {
-   "verify": {
-    "level": "ok",
-    "note": "官网列 Regular 2027-01-22 / Extended 2027-02-12 / Final 2027-03-05（GMT-5），字段取末档一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28MYyLkFsi7": {
-   "verify": {
-    "level": "ok",
-    "note": "官网赛程写「投稿至 12 月 15 日 24:00 截止」，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28OBDFjq75m": {
-   "verify": {
-    "level": "ok",
-    "note": "官网赛程 11-20 报名截止、11-21~23 作品预选，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28NIV3TCyxU": {
-   "verify": {
-    "level": "ok",
-    "note": "官网活动页含截止日 2026-11-22，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28P1dudVLfU": {
-   "verify": {
-    "level": "ok",
-    "note": "总局公告含 2026-11-30 截止，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28PlOjQEC5d": {
-   "verify": {
-    "level": "ok",
-    "note": "总局公告含 2026-11-30 截止，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28Ow4R5gnEX": {
-   "verify": {
-    "level": "ok",
-    "note": "官网写 regular deadline November 21，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28bfaeo85TD": {
-   "verify": {
-    "level": "ok",
-    "note": "官方规则文写 November 26 7:00 PM UTC（北京 11-27 03:00），与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28MYyLkGs8i": {
-   "verify": {
-    "level": "warn",
-    "note": "官网字段指向 2026-05 旧公告（报名 6-30、10 月盛典），11-30 截止依据 09-28 官方发布；建议官网改挂新公告（2026-11-20 核对）"
-   }
-  },
-  "reczz28Pl6HrOghh": {
-   "verify": {
-    "level": "warn",
-    "note": "官网仍显示 2026 届已关闭（EXTENDED June 1 2026），2027 档期未开放，与「待公布」一致，投前再核（2026-11-20 核对）"
-   }
-  },
-  "reczz28NIV3TDZbM": {
-   "verify": {
-    "level": "fixed",
-    "note": "官网 How it works 标 SUBMISSION DEADLINE 5 DEC 2026，原 11-20 已改为 12-05（2026-11-20 核对）"
-   }
-  },
-  "reczz28MYySou7vr": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页含 2026-12-31 截止，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28OZeQEYtDT": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页含 2026-12-31 截止，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "recvsoUlbAWwLK": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页含 2027-01-24，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28Pl6HrMSFN": {
-   "verify": {
-    "level": "ok",
-    "note": "官网列 Early £10（至 2026-11-30）/ Regular £20 / Late £25 / Final £50（至 2027-04-21），字段取末档一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28S26OMtN4W": {
-   "verify": {
-    "level": "warn",
-    "note": "投奖页 toujiang.today/filmfest/1159 已 404，已清空投递链接；征集已于 2026-11-15 关闭（2026-11-20 核对）"
-   }
-  },
-  "reczz28Yg1idFmtA": {
-   "verify": {
-    "level": "ok",
-    "note": "FF 官方页写 Submit your film by 20 November 2026，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "recvtIfhUxY6cl": {
-   "verify": {
-    "level": "ok",
-    "note": "投奖页 timeline: Final deadline 2026-11-20 / 通知 11-24 / 影展 11-25~26，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28NoQbuBjvJ": {
-   "verify": {
-    "level": "fixed",
-    "note": "官方规则 2026-11-20 24:00 JST（北京 23:00），原按北京 23:59:59 记晚 1 小时，已按官网改正（2026-11-20 核对）"
-   }
-  },
-  "reczz28Ow4R5iDlD": {
-   "verify": {
-    "level": "fixed",
-    "note": "官网 November 20 11:59 PM ET（北京 11-21 12:59），原按北京 11-20 23:59 记早 13 小时，已改正（2026-11-20 核对）"
-   }
-  },
-  "recvs8rH4WX7ur": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-11-30，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "recvsoUlbArRso": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-06-20，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28HOxbiM8Th": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-10-20，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28HkJ5dS91c": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-11-05，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28HkJ5dS9um": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-10-31，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28MYySovd1f": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-10-25，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28NIUwWDX8y": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-10-31，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28NIVALZSiY": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-11-18，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28NIVALYWqP": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-11-15，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28NswVh3THB": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-10-18，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28Ow4R5hpmu": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-11-30，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28Ow4R5iJ5f": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-11-10，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28Ow4R5fy41": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-02-15，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28Ow4R5eOCA": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-12-05，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28Ow4R5iIKA": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-12-05，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28Ow4R5h0qy": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-12-15，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28Ow4R5fwQ0": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-04-26，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28OwJEkcGEX": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-01-01，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28P0SKEAl0B": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-01-31，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28PhdeRYSmc": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-04-10，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28QWyvtKa4P": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-11-15，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28QukpzAGBm": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-02-01，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28Qv51aMuN1": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-11-15，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28RKueJSNGJ": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-04-16，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28S26OMtFcQ": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2026-11-01，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28S26OMtJZH": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-04-06，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28S26OMu69X": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-01-15，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28Yg1llLdPm": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-03-20，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28a3Giux9yH": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-02-28，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28bfbDX3CUp": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面含 2026-12-06 截止，与字段一致（2026-11-28 抽样核对）"
-   }
-  },
-  "reczz28bfbJPoxNL": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含该日期 2027-07-01，与字段一致（2026-11-20 批量核对）"
-   }
-  },
-  "reczz28MYyLkDrAH": {
-   "verify": {
-    "level": "ok",
-    "note": "官网写 Entries close November 15, 2026（Dec 1 为入围公布、Dec 10 颁奖夜），与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28Pm31QEMlv": {
-   "verify": {
-    "level": "warn",
-    "note": "Festhome 列 Late deadline 09 Nov 2026，与字段 11-08 差 1 天；官方规则未列日期，节已办完（11-28），不影响投递（2026-11-20 核对）"
-   }
-  },
-  "reczz28OZeQEcMvv": {
-   "verify": {
-    "level": "warn",
-    "note": "官网赛题页静态内容仍显示 2023 年赛程（6-20／6-25），截止 10-31 依据组委会 2026 赛题公告；站点已截止，不影响（2026-11-20 核对）"
-   }
-  },
-  "reczz28MYyZBMa7c": {
-   "verify": {
-    "level": "warn",
-    "note": "官网列 Regular 09-03 等档，与字段 10-21（FF Extended）差 1 天口径；节已办完，不影响（2026-11-20 核对）"
-   }
-  },
-  "recvs8rH4WeUhz": {
-   "verify": {
-    "level": "warn",
-    "note": "官网 403（Cloudflare 拦截），本轮无法读取正文，字段 2026-12-31 沿用既有核实结论（2026-11-28 抽样核对）"
-   }
-  },
-  "recvs8rH4WUeSB": {
-   "verify": {
-    "level": "ok",
-    "note": "有头渲染确认官网截止语境含 2026-12-20，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28HJWV1Ephi": {
-   "verify": {
-    "level": "ok",
-    "note": "有头渲染确认官网截止语境含 2027-02-01，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28MYyZBM7s4": {
-   "verify": {
-    "level": "ok",
-    "note": "有头渲染确认官网截止语境含 2027-04-01，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28NIUwW9n2D": {
-   "verify": {
-    "level": "ok",
-    "note": "有头渲染确认官网截止语境含 2026-10-31，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28NIVALahqF": {
-   "verify": {
-    "level": "ok",
-    "note": "有头渲染确认官网截止语境含 2026-12-21，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28NoQbuBake": {
-   "verify": {
-    "level": "ok",
-    "note": "有头渲染确认官网截止语境含 2027-01-20，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28NoQbu8gH6": {
-   "verify": {
-    "level": "ok",
-    "note": "有头渲染确认官网截止语境含 2027-09-06，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28PlEKsabOk": {
-   "verify": {
-    "level": "ok",
-    "note": "有头渲染确认官网截止语境含 2026-10-24，与字段一致（2026-11-20 核对）"
-   }
-  },
-  "reczz28QukpzCXUw": {
-   "verify": {
-    "level": "warn",
-    "note": "官网首页横幅写「提交截止 2027年1月15日」，但同页写「2026 年 12 月线上首映、2027-01-20 正式活动」自相矛盾；字段保留 12-15，投前以提交页为准（2026-11-20 核对）"
-   }
-  },
-  "recvwdOjSlNIb3": {
-   "verify": {
-    "level": "ok",
-    "note": "浏览器实测首页写「征集时间 09.17 - 11.22」，与字段 2026-11-22 一致（2026-11-20 核对）"
-   }
-  },
-  "recvsoUlbAefct": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含 2026-12-10，与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28MYyLkDytN": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面出现 2026-12-02（非截止语境），与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28NIUoUafBC": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面出现 2026-10-30（非截止语境），与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28NInS8xWYP": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面出现 2026-11-01（非截止语境），与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28NIVH8pQu7": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面出现 2027-03-01（非截止语境），与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28Ow4R5fjbj": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面出现 2026-12-31（非截止语境），与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28OzMg9LQIU": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面出现 2026-12-01（非截止语境），与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28PkesxB7D9": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含 2026-10-31，与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28P0SKEC1bh": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面出现 2026-11-10（非截止语境），与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28PlOjQDzc1": {
-   "verify": {
-    "level": "ok",
-    "note": "官网截止语境含 2026-10-30，与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28QWWAh32Ur": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面出现 2026-11-21（非截止语境），与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28RK8DCNMko": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面出现 2026-12-15（非截止语境），与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28S26OMsxx6": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面出现 2027-01-15（非截止语境），与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28Yg1oHsTJ4": {
-   "verify": {
-    "level": "ok",
-    "note": "官网页面出现 2027-02-28（非截止语境），与字段一致（2026-11-27 全表核对）"
-   }
-  },
-  "reczz28Ow4R5hYCn": {
-   "verify": {
-    "level": "warn",
-    "note": "官网截止语境出现 2026-11-09，字段为 2027-02-26（疑为分档：早档 11-09、末档 2027-02-26），投前核对档位（2026-11-27 核对）"
-   }
-  },
-  "reczz28eeuvAJ1G4": {
-   "verify": {
-    "level": "ok",
-    "note": "浏览器实测活动页可打开（标题「微博AI片场」），PC 端提示须微博 App 扫码进入；奖项表与赛程取自官方海报，AI 比例 100%／合集≥3集 取自万兴科技新闻稿，三处金额一致（2026-11-27 核对）"
-   }
-  },
-  "reczz28ef4nedUPs": {
-   "verify": {
-    "level": "ok",
-    "note": "官方海报与凤凰网/四川广电报道三方一致：投稿 11-16~12-27、数据截至 12-31、评选 01-01~01-10、公示 01-11~01-29（2026-11-27 核对）"
-   }
-  },
-  "reczz28ef4qUb6f7": {
-   "verify": {
-    "level": "ok",
-    "note": "主办方推文与昌平文旅集团推文一致：报名截止 12-04 晚、12-08 前公布入围、12-18~20 线下决赛；奖金按正文取整（海报 OCR 数字为噪声）（2026-11-27 核对）"
-   }
-  },
-  "reczz28ef4t6uKjM": {
-   "verify": {
-    "level": "ok",
-    "note": "公告含 11-18~12-31 报名投稿、1 月评审、1 月底~2 月初公示、2 月展映，与字段一致；集团官网 11-19 报道确认在大赛现场启动（2026-11-27 核对）"
-   }
-  },
-  "reczz28ef4vYDvvf": {
-   "verify": {
-    "level": "ok",
-    "note": "区级公告含报名 11-23~12-02、投稿 12-03~12-21、评审 12-22~28、颁奖 12-29~01-01，与字段一致（2026-11-27 核对）"
-   }
-  },
-  "reczz28ef4xvVXDw": {
-   "verify": {
-    "level": "warn",
-    "note": "公告为区属新媒体发布、经腾讯新闻全文转载，评审权重与邮箱可核对；主办单位全称与评审/公示时间未公布（2026-11-27 核对）"
-   }
-  },
-  "reczz28eei2yWAd1": {
-   "verify": {
-    "level": "fixed",
-    "note": "官方海报与公告补全奖项：A 组 10/7/4 万、B 组 12/8/5 万、最佳自贸港与出海内容奖 4 万；原「单项金额未公布」已按官方改正（2026-11-27 核对）"
-   }
-  },
-  "reczz28MYyLkG6ho": {
-   "verify": {
-    "level": "fixed",
-    "note": "官方延期公告确认 AiShorts! 征集延至 2027-03-05 24:00（主竞赛延至 2027-02-04），截止与状态已改回开放；已投作品不受影响（2026-11-27 核对）"
-   }
-  },
-  "reczz28efkJ7fe5H": {
-   "verify": {
-    "level": "ok",
-    "note": "公告含 11-07~12-31 截止、双赛道奖金表、AIGC≥70% 与已备案模型要求，与字段一致（2026-11-27 核对）"
-   }
-  },
-  "reczz28efkLVJPM9": {
-   "verify": {
-    "level": "ok",
-    "note": "官方公告含 11-10~12-10 征集、12-16~01-16 展播、01-24 终审与奖项表，与字段一致（2026-11-27 核对）"
-   }
-  },
-  "reczz28efzTSzfhH": {
-   "verify": {
-    "level": "ok",
-    "note": "官方赛页与奖金猎人赛事页口径一致：徵件 11-01~2027-02-21 24:00、四组时长规格、逐项奖金与版权条款；报名费简章未列，记「未核实」（2026-11-27 核对）"
-   }
-  },
-  "reczz28efzVeF4Q1": {
-   "verify": {
-    "level": "ok",
-    "note": "官方招募公告含三档准入、四重激励与爆款三档门槛（红果 5000/6000/8000 万、TikTok 2500 万/6000 万/1 亿），与字段一致（2026-11-27 核对）"
-   }
-  },
-  "reczz28efzXdMGCD": {
-   "verify": {
-    "level": "ok",
-    "note": "网信新疆公告含 221 个奖项逐项金额、投稿邮箱与规格，与字段一致；官方明确可通过 AI 生成方式创作（2026-11-27 核对）"
-   }
-  },
-  "reczz28efzZetMYj": {
-   "verify": {
-    "level": "ok",
-    "note": "市政府门户启事含 2027-01-15 截止、制作津贴 1 万/6 千/3 千/1 千与投稿邮箱，与字段一致；限北京主体（2026-11-27 核对）"
-   }
-  },
-  "reczz28a3HgunZm9": {
-   "verify": {
-    "level": "fixed",
-    "note": "征片开始 2026-11-18 已过、截止 2027-01-31 未到，原「即将开放」与日期矛盾，已改「开放征集中」（2026-11-28 核对）"
-   }
-  },
-  "reczz28f47nZOXik": {
-   "verify": {
-    "level": "ok",
-    "note": "官方公告含报名 11-27、投稿 12-04 开启、截止 2027-01-07 23:59、投票 01-14、公布 01-24，与字段一致；≥60% 须 Neowow 制作（2026-11-28 核对）"
-   }
-  },
-  "reczz28f47qEDVGE": {
-   "verify": {
-    "level": "warn",
-    "note": "早鸟通道已开、双投稿邮箱可用，但征稿截止日与奖金官方均未公布（称以正式发布会为准），故状态「待公布」、截止留空（2026-11-28 核对）"
-   }
-  },
-  "reczz28Sf7FmPUyX": {
-   "verify": {
-    "level": "ok",
-    "note": "官方通稿与 AITOP 收录均写赛期 2026-10-26 ~ 2026-12-15、总奖金 18 万四赛道，与字段一致；报名截止官方仍未完全公示（2026-11-28 抽样核对）"
-   }
-  },
-  "reczz28Se8ubKhNn": {
-   "verify": {
-    "level": "warn",
-    "note": "官网 wuch.gov.cn 该文返回 403（防爬），curl/无头均无法读取，截止 2026-12-01 沿用原通告，建议人工浏览器复核（2026-11-28 抽样核对）"
-   }
-  },
-  "reczz28fVcwyz4fN": {
-   "verify": {
-    "level": "ok",
-    "note": "官方海报与石景山科委发布稿载明 11-29 10:00 开征、2027-01-31 24:00 截稿、3-15 公布入围、45 万名次奖（影视 15 万）＋5 万过程激励，与字段一致（2026-11-29 核对）"
-   }
-  },
-  "reczz28fVhlmLz4a": {
-   "verify": {
-    "level": "ok",
-    "note": "官方公告含征集截止「2026 年 12 月底」、评审权重与投稿邮箱 wfaigc@126.com，与字段一致；奖金金额公告未给（2026-11-29 核对）"
-   }
-  },
-  "reczz28fVho3IrLI": {
-   "verify": {
-    "level": "warn",
-    "note": "仅中新网福建报道：12 月启动报名、2027-01 复赛与 OPC 特训营；报名入口、截止与奖金均未公布（2026-11-29 核对）"
-   }
-  },
-  "recvtfIGJMkaQz": {
-   "verify": {
-    "level": "warn",
-    "note": "原官网 daseinfilmfestival.com 已失联（SSL 握手失败），官网字段改挂 FilmFreeway 官方页；FF 页列 2027-04-18 截止、≤15 分钟（2026-11-29 体检）"
-   }
-  },
-  "reczz28fVwYDcBGM": {
-   "verify": {
-    "level": "warn",
-    "note": "华阴市政府与三秦都市报、渭南日报、华山景区公众号四处一致：11-22 启动、2027-03-31 截止、四大方向三大类、10 万总奖金；视频时长与技术规格、分项金额、报名费均未公布（2026-11-29 核对）"
-   }
+  "$comment": "数据修正层：records[rid].fix 覆盖原始记录；change_reasons[rid]={text,label} 解释截止日变动（label 替代「待公布」四个字）；cycle_status[rid]=ended 表示本届已结束、下届未公布，默认列表不显示，标「本届已结束」；rolling 表示常年滚动，标「常年开放」。",
+  "updated": "2026-12-02",
+  "records": {
+    "recvs8rH4WHCdI": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvs8rH4Wv3HE": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvs8rH4W5HMd": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvs8rH4W5y8x": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvs8rH4WzdJb": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvs8rH4WGwJt": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvsoUlbAsYvb": {
+      "verify": {
+        "level": "ok",
+        "note": "官网：9/30 截止；Grand Prix €5,000 / 最佳剧本 €3,000 / 伦理奖 €2,000；免费"
+      }
+    },
+    "recvsoUlbAe39Z": {
+      "verify": {
+        "level": "ok",
+        "note": "官网：Extended 截止 10/6；DIG 单元 $90"
+      }
+    },
+    "recvsoUlbAAymC": {
+      "verify": {
+        "level": "fixed",
+        "note": "原表写 $15–25，官网提交页为 €30，已更正"
+      },
+      "fix": {
+        "报名费": "€20–30（官网提交页：多数类别 €30，Art Image €20 / Art Motion €25）"
+      }
+    },
+    "recvsoUlbAgiAy": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvsoUlbA5dMy": {
+      "verify": {
+        "level": "ok",
+        "note": "官网当前 Final Film Submission Deadline 2026-12-15（2026-12-02 核对）"
+      }
+    },
+    "recvsoUlbA2pih": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvsoUlbAKSmG": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvsttZ6S4HVM": {
+      "verify": {
+        "level": "ok",
+        "note": "官网：9/30 23:59 截止；特等奖 1 万；仅限全国高校学生"
+      }
+    },
+    "recvstzYwt5n69": {
+      "verify": {
+        "level": "ok",
+        "note": "官网：征稿 8/7–10/8；须配中英文字幕"
+      }
+    },
+    "recvstzYwt6Cq7": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtfEhTa9DSo": {
+      "verify": {
+        "level": "warn",
+        "note": "官网为公众号文章，非独立官网"
+      }
+    },
+    "recvtfF8uWWHom": {
+      "verify": {
+        "level": "warn",
+        "note": "官网为公众号文章，非独立官网"
+      }
+    },
+    "recvtfF8uXyEg6": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtfH7oajt4R": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtfH7oaEavi": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtfIGJMj3yu": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtDiykKO885": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtI1g1akRv7": {
+      "verify": {
+        "level": "ok",
+        "note": "官网：Late 9/30；短片 Late $80；约 $40,000 现金+实物"
+      }
+    },
+    "recvtIdz2uOMw3": {
+      "verify": {
+        "level": "warn",
+        "note": "原官网已无法访问，暂未找到官方发布渠道；截止日未经官方确认，投递前请先联系主办方核实"
+      },
+      "fix": {
+        "报名费": "免费"
+      }
+    },
+    "recvtIdz2ub9FF": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtIfhUwx9ep": {
+      "verify": {
+        "level": "ok",
+        "note": "FF 页 Extended Deadline 2027-04-14、通知 04-15、活动 2027-04-23~25（莫斯科），与字段一致；设 Best AI-generated Film 类别（2026-11-28 抽样核对）"
+      }
+    },
+    "recvtIfhUxEEFV": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtIfhUxNrgd": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtIfhUxzGFs": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtIfhUxeJyf": {
+      "verify": {
+        "level": "ok",
+        "note": "投奖页面列 11 档，最终2 档 2027-04-01（通知 04-06、影展 04-07~08），与字段一致（2026-11-28 抽样核对）"
+      }
+    },
+    "recvtIfhUxWnsd": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtIfhUxT7ot": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtIfhUx1uBc": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtIfhUxetUP": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtIfhUxbnBx": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtIfhUxDfLQ": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtIfhUxOeoL": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvwdOf2TZcQy": {
+      "verify": {
+        "level": "ok",
+        "note": "官网：9/30 23:59 BST；BFI IMAX 首映 10/22"
+      }
+    },
+    "recvwdOgLtBo6Z": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvwdOgLt4pwH": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvwdOiiAc7yS": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvwdOiiA14HU": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvwdOiiAUf1e": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvwdOjSliprn": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvsoUlbAGggQ": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtfIGJMaAE5": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvsoUlbAwipc": {
+      "verify": {
+        "level": "ok",
+        "note": "官网原文与截止日一致（2026-09-29 核对）"
+      }
+    },
+    "recvtDiykKNkWh": {
+      "verify": {
+        "level": "warn",
+        "note": "投递链接指向 2024 年那一届（2024-11-10 截止），第 3 届截止日待核实"
+      }
+    },
+    "recvtDiykKKUZ1": {
+      "verify": {
+        "level": "warn",
+        "note": "链接是 Curious Refuge 赛事总列表页，只显示往届赛事；本届规则页需人工确认"
+      }
+    },
+    "recvtDiykK3uZg": {
+      "verify": {
+        "level": "warn",
+        "note": "链接是 Curious Refuge 赛事总列表页，只显示往届赛事；本届规则页需人工确认"
+      }
+    },
+    "recvsoUlbAPORa": {
+      "verify": {
+        "level": "warn",
+        "note": "基金页已跳转到 Runway Studios 首页，请确认是否仍在接收申请"
+      }
+    },
+    "recvsttZ6Scqgu": {
+      "verify": {
+        "level": "warn",
+        "note": "活动页跳转到 PixVerse 首页，活动页可能已下线，请在 App 内确认"
+      }
+    },
+    "recvs8rH4W0X0x": {
+      "fix": {
+        "投递链接": "https://hokkaido-movie.com/"
+      },
+      "verify": {
+        "level": "fixed",
+        "note": "官网写明报名平台为 Festhome（英文表单）/ 日文表单；投递链接已改为官网入口"
+      }
+    },
+    "recvs8rH4WkbdM": {
+      "verify": {
+        "level": "warn",
+        "note": "官网仍是第二届内容；10/20 以抖音专区「瓦卡奖VACAT第三届」公告为准"
+      }
+    },
+    "recvwdOf2TMJyj": {
+      "verify": {
+        "level": "warn",
+        "note": "官网查不到 9/30；页面出现 10/31 与 11/3（活动日），截止日待核实"
+      }
+    },
+    "recvtfIGJM4hhb": {
+      "verify": {
+        "level": "warn",
+        "note": "官网 aitalentsfest.com 仍停在上一季（Season 02）页面，未更新至新周期；2027 档期以 FilmFreeway 官方页为唯一依据（2026-11-16 复核：Opening 10-15 / Earlybird 11-10 / Regular 12-02 / Late 12-27 / Extended 01-20 / Hurry Up 02-14 / Important 03-10 / Firm 04-04 / 通知 04-11 / 活动 04-20），投递前请以 FF 页当前状态为准。"
+      }
+    },
+    "recvwdOgLtHBmR": {
+      "fix": {
+        "投递链接": "mailto:aixaq2026@163.com"
+      },
+      "verify": {
+        "level": "fixed",
+        "note": "邮箱投稿：aixaq2026@163.com"
+      }
+    },
+    "recvwdOiiA2jTV": {
+      "fix": {
+        "投递链接": "mailto:3113907798@qq.com"
+      },
+      "verify": {
+        "level": "fixed",
+        "note": "邮箱投稿：3113907798@qq.com"
+      }
+    },
+    "recvstzYwty6nP": {
+      "verify": {
+        "level": "warn",
+        "note": "长期活动，未公布截止日"
+      }
+    },
+    "reczz28bfb7sNnk5": {
+      "verify": {
+        "level": "ok",
+        "note": "截止 2026-11-27 23:59 已过，状态改「已截止」并补整体关闭口径；后续 12 月公示、2027-01-28 首尔总决赛（2026-11-28 核对）"
+      }
+    },
+    "reczz28PlOjQHqV6": {
+      "verify": {
+        "level": "ok",
+        "note": "活动页标「2026-09-15 ~ 2026-11-30」并显示截稿倒计时，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28P1dudU1Mw": {
+      "verify": {
+        "level": "ok",
+        "note": "官网写「Closing December 15 2026, 7:00 AM CST」，与字段日期一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28bfbFimBek": {
+      "verify": {
+        "level": "ok",
+        "note": "官网 Key dates 写「Dec 14 Deadline」，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28HJWV1H4Au": {
+      "verify": {
+        "level": "ok",
+        "note": "官网活动页含截止日 2026-12-20，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28bfbHZHAqk": {
+      "verify": {
+        "level": "ok",
+        "note": "官网列 Regular 2027-01-22 / Extended 2027-02-12 / Final 2027-03-05（GMT-5），字段取末档一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28MYyLkFsi7": {
+      "verify": {
+        "level": "ok",
+        "note": "官网赛程写「投稿至 12 月 15 日 24:00 截止」，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28OBDFjq75m": {
+      "verify": {
+        "level": "ok",
+        "note": "官网赛程 11-20 报名截止、11-21~23 作品预选，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28NIV3TCyxU": {
+      "verify": {
+        "level": "ok",
+        "note": "官网活动页含截止日 2026-11-22，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28P1dudVLfU": {
+      "verify": {
+        "level": "ok",
+        "note": "总局公告含 2026-11-30 截止，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28PlOjQEC5d": {
+      "verify": {
+        "level": "ok",
+        "note": "总局公告含 2026-11-30 截止，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28Ow4R5gnEX": {
+      "verify": {
+        "level": "ok",
+        "note": "官网写 regular deadline November 21，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28bfaeo85TD": {
+      "verify": {
+        "level": "ok",
+        "note": "官方规则文写 November 26 7:00 PM UTC（北京 11-27 03:00），与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28MYyLkGs8i": {
+      "verify": {
+        "level": "warn",
+        "note": "官网字段指向 2026-05 旧公告（报名 6-30、10 月盛典），11-30 截止依据 09-28 官方发布；建议官网改挂新公告（2026-11-20 核对）"
+      }
+    },
+    "reczz28Pl6HrOghh": {
+      "verify": {
+        "level": "warn",
+        "note": "官网仍显示 2026 届已关闭（EXTENDED June 1 2026），2027 档期未开放，与「待公布」一致，投前再核（2026-11-20 核对）"
+      }
+    },
+    "reczz28NIV3TDZbM": {
+      "verify": {
+        "level": "fixed",
+        "note": "官网 How it works 标 SUBMISSION DEADLINE 5 DEC 2026，原 11-20 已改为 12-05（2026-11-20 核对）"
+      }
+    },
+    "reczz28MYySou7vr": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页含 2026-12-31 截止，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28OZeQEYtDT": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页含 2026-12-31 截止，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "recvsoUlbAWwLK": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页含 2027-01-24，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28Pl6HrMSFN": {
+      "verify": {
+        "level": "ok",
+        "note": "官网列 Early £10（至 2026-11-30）/ Regular £20 / Late £25 / Final £50（至 2027-04-21），字段取末档一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28S26OMtN4W": {
+      "verify": {
+        "level": "warn",
+        "note": "投奖页 toujiang.today/filmfest/1159 已 404，已清空投递链接；征集已于 2026-11-15 关闭（2026-11-20 核对）"
+      }
+    },
+    "reczz28Yg1idFmtA": {
+      "verify": {
+        "level": "ok",
+        "note": "FF 官方页写 Submit your film by 20 November 2026，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "recvtIfhUxY6cl": {
+      "verify": {
+        "level": "ok",
+        "note": "投奖页 timeline: Final deadline 2026-11-20 / 通知 11-24 / 影展 11-25~26，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28NoQbuBjvJ": {
+      "verify": {
+        "level": "fixed",
+        "note": "官方规则 2026-11-20 24:00 JST（北京 23:00），原按北京 23:59:59 记晚 1 小时，已按官网改正（2026-11-20 核对）"
+      }
+    },
+    "reczz28Ow4R5iDlD": {
+      "verify": {
+        "level": "fixed",
+        "note": "官网 November 20 11:59 PM ET（北京 11-21 12:59），原按北京 11-20 23:59 记早 13 小时，已改正（2026-11-20 核对）"
+      }
+    },
+    "recvs8rH4WX7ur": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-11-30，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "recvsoUlbArRso": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-06-20，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28HOxbiM8Th": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-10-20，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28HkJ5dS91c": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-11-05，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28HkJ5dS9um": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-10-31，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28MYySovd1f": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-10-25，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28NIUwWDX8y": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-10-31，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28NIVALZSiY": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-11-18，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28NIVALYWqP": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-11-15，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28NswVh3THB": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-10-18，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28Ow4R5hpmu": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-11-30，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28Ow4R5iJ5f": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-11-10，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28Ow4R5fy41": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-02-15，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28Ow4R5eOCA": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-12-05，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28Ow4R5iIKA": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-12-05，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28Ow4R5h0qy": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-12-15，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28Ow4R5fwQ0": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-04-26，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28OwJEkcGEX": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-01-01，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28P0SKEAl0B": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-01-31，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28PhdeRYSmc": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-04-10，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28QWyvtKa4P": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-11-15，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28QukpzAGBm": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-02-01，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28Qv51aMuN1": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-11-15，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28RKueJSNGJ": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-04-16，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28S26OMtFcQ": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2026-11-01，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28S26OMtJZH": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-04-06，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28S26OMu69X": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-01-15，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28Yg1llLdPm": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-03-20，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28a3Giux9yH": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-02-28，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28bfbDX3CUp": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面含 2026-12-06 截止，与字段一致（2026-11-28 抽样核对）"
+      }
+    },
+    "reczz28bfbJPoxNL": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含该日期 2027-07-01，与字段一致（2026-11-20 批量核对）"
+      }
+    },
+    "reczz28MYyLkDrAH": {
+      "verify": {
+        "level": "ok",
+        "note": "官网写 Entries close November 15, 2026（Dec 1 为入围公布、Dec 10 颁奖夜），与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28Pm31QEMlv": {
+      "verify": {
+        "level": "warn",
+        "note": "Festhome 列 Late deadline 09 Nov 2026，与字段 11-08 差 1 天；官方规则未列日期，节已办完（11-28），不影响投递（2026-11-20 核对）"
+      }
+    },
+    "reczz28OZeQEcMvv": {
+      "verify": {
+        "level": "warn",
+        "note": "官网赛题页静态内容仍显示 2023 年赛程（6-20／6-25），截止 10-31 依据组委会 2026 赛题公告；站点已截止，不影响（2026-11-20 核对）"
+      }
+    },
+    "reczz28MYyZBMa7c": {
+      "verify": {
+        "level": "warn",
+        "note": "官网列 Regular 09-03 等档，与字段 10-21（FF Extended）差 1 天口径；节已办完，不影响（2026-11-20 核对）"
+      }
+    },
+    "recvs8rH4WeUhz": {
+      "verify": {
+        "level": "warn",
+        "note": "官网 403（Cloudflare 拦截），本轮无法读取正文，字段 2026-12-31 沿用既有核实结论（2026-11-28 抽样核对）"
+      }
+    },
+    "recvs8rH4WUeSB": {
+      "verify": {
+        "level": "warn",
+        "note": "FF 搜索页 2026-12-02 显示 Final Deadline: Today；官网 KEY DATTS 为空，具体时刻未独立确认"
+      }
+    },
+    "reczz28HJWV1Ephi": {
+      "verify": {
+        "level": "ok",
+        "note": "有头渲染确认官网截止语境含 2027-02-01，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28MYyZBM7s4": {
+      "verify": {
+        "level": "ok",
+        "note": "有头渲染确认官网截止语境含 2027-04-01，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28NIUwW9n2D": {
+      "verify": {
+        "level": "ok",
+        "note": "有头渲染确认官网截止语境含 2026-10-31，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28NIVALahqF": {
+      "verify": {
+        "level": "ok",
+        "note": "有头渲染确认官网截止语境含 2026-12-21，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28NoQbuBake": {
+      "verify": {
+        "level": "ok",
+        "note": "有头渲染确认官网截止语境含 2027-01-20，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28NoQbu8gH6": {
+      "verify": {
+        "level": "ok",
+        "note": "有头渲染确认官网截止语境含 2027-09-06，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28PlEKsabOk": {
+      "verify": {
+        "level": "ok",
+        "note": "有头渲染确认官网截止语境含 2026-10-24，与字段一致（2026-11-20 核对）"
+      }
+    },
+    "reczz28QukpzCXUw": {
+      "verify": {
+        "level": "warn",
+        "note": "官网首页横幅写「提交截止 2027年1月15日」，但同页写「2026 年 12 月线上首映、2027-01-20 正式活动」自相矛盾；字段保留 12-15，投前以提交页为准（2026-11-20 核对）"
+      }
+    },
+    "recvwdOjSlNIb3": {
+      "verify": {
+        "level": "ok",
+        "note": "浏览器实测首页写「征集时间 09.17 - 11.22」，与字段 2026-11-22 一致（2026-11-20 核对）"
+      }
+    },
+    "recvsoUlbAefct": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含 2026-12-10，与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28MYyLkDytN": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面出现 2026-12-02（非截止语境），与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28NIUoUafBC": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面出现 2026-10-30（非截止语境），与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28NInS8xWYP": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面出现 2026-11-01（非截止语境），与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28NIVH8pQu7": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面出现 2027-03-01（非截止语境），与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28Ow4R5fjbj": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面出现 2026-12-31（非截止语境），与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28OzMg9LQIU": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面出现 2026-12-01（非截止语境），与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28PkesxB7D9": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含 2026-10-31，与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28P0SKEC1bh": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面出现 2026-11-10（非截止语境），与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28PlOjQDzc1": {
+      "verify": {
+        "level": "ok",
+        "note": "官网截止语境含 2026-10-30，与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28QWWAh32Ur": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面出现 2026-11-21（非截止语境），与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28RK8DCNMko": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面出现 2026-12-15（非截止语境），与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28S26OMsxx6": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面出现 2027-01-15（非截止语境），与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28Yg1oHsTJ4": {
+      "verify": {
+        "level": "ok",
+        "note": "官网页面出现 2027-02-28（非截止语境），与字段一致（2026-11-27 全表核对）"
+      }
+    },
+    "reczz28Ow4R5hYCn": {
+      "verify": {
+        "level": "warn",
+        "note": "官网截止语境出现 2026-11-09，字段为 2027-02-26（疑为分档：早档 11-09、末档 2027-02-26），投前核对档位（2026-11-27 核对）"
+      }
+    },
+    "reczz28eeuvAJ1G4": {
+      "verify": {
+        "level": "ok",
+        "note": "浏览器实测活动页可打开（标题「微博AI片场」），PC 端提示须微博 App 扫码进入；奖项表与赛程取自官方海报，AI 比例 100%／合集≥3集 取自万兴科技新闻稿，三处金额一致（2026-11-27 核对）"
+      }
+    },
+    "reczz28ef4nedUPs": {
+      "verify": {
+        "level": "ok",
+        "note": "官方海报与凤凰网/四川广电报道三方一致：投稿 11-16~12-27、数据截至 12-31、评选 01-01~01-10、公示 01-11~01-29（2026-11-27 核对）"
+      }
+    },
+    "reczz28ef4qUb6f7": {
+      "verify": {
+        "level": "ok",
+        "note": "主办方推文与昌平文旅集团推文一致：报名截止 12-04 晚、12-08 前公布入围、12-18~20 线下决赛；奖金按正文取整（海报 OCR 数字为噪声）（2026-11-27 核对）"
+      }
+    },
+    "reczz28ef4t6uKjM": {
+      "verify": {
+        "level": "ok",
+        "note": "公告含 11-18~12-31 报名投稿、1 月评审、1 月底~2 月初公示、2 月展映，与字段一致；集团官网 11-19 报道确认在大赛现场启动（2026-11-27 核对）"
+      }
+    },
+    "reczz28ef4vYDvvf": {
+      "verify": {
+        "level": "ok",
+        "note": "区级公告含报名 11-23~12-02、投稿 12-03~12-21、评审 12-22~28、颁奖 12-29~01-01，与字段一致（2026-11-27 核对）"
+      }
+    },
+    "reczz28ef4xvVXDw": {
+      "verify": {
+        "level": "warn",
+        "note": "公告为区属新媒体发布、经腾讯新闻全文转载，评审权重与邮箱可核对；主办单位全称与评审/公示时间未公布（2026-11-27 核对）"
+      }
+    },
+    "reczz28eei2yWAd1": {
+      "verify": {
+        "level": "fixed",
+        "note": "官方海报与公告补全奖项：A 组 10/7/4 万、B 组 12/8/5 万、最佳自贸港与出海内容奖 4 万；原「单项金额未公布」已按官方改正（2026-11-27 核对）"
+      }
+    },
+    "reczz28MYyLkG6ho": {
+      "verify": {
+        "level": "fixed",
+        "note": "官方延期公告确认 AiShorts! 征集延至 2027-03-05 24:00（主竞赛延至 2027-02-04），截止与状态已改回开放；已投作品不受影响（2026-11-27 核对）"
+      }
+    },
+    "reczz28efkJ7fe5H": {
+      "verify": {
+        "level": "ok",
+        "note": "公告含 11-07~12-31 截止、双赛道奖金表、AIGC≥70% 与已备案模型要求，与字段一致（2026-11-27 核对）"
+      }
+    },
+    "reczz28efkLVJPM9": {
+      "verify": {
+        "level": "ok",
+        "note": "官方公告含 11-10~12-10 征集、12-16~01-16 展播、01-24 终审与奖项表，与字段一致（2026-11-27 核对）"
+      }
+    },
+    "reczz28efzTSzfhH": {
+      "verify": {
+        "level": "ok",
+        "note": "官方赛页与奖金猎人赛事页口径一致：徵件 11-01~2027-02-21 24:00、四组时长规格、逐项奖金与版权条款；报名费简章未列，记「未核实」（2026-11-27 核对）"
+      }
+    },
+    "reczz28efzVeF4Q1": {
+      "verify": {
+        "level": "ok",
+        "note": "官方招募公告含三档准入、四重激励与爆款三档门槛（红果 5000/6000/8000 万、TikTok 2500 万/6000 万/1 亿），与字段一致（2026-11-27 核对）"
+      }
+    },
+    "reczz28efzXdMGCD": {
+      "verify": {
+        "level": "ok",
+        "note": "网信新疆公告含 221 个奖项逐项金额、投稿邮箱与规格，与字段一致；官方明确可通过 AI 生成方式创作（2026-11-27 核对）"
+      }
+    },
+    "reczz28efzZetMYj": {
+      "verify": {
+        "level": "ok",
+        "note": "市政府门户启事含 2027-01-15 截止、制作津贴 1 万/6 千/3 千/1 千与投稿邮箱，与字段一致；限北京主体（2026-11-27 核对）"
+      }
+    },
+    "reczz28a3HgunZm9": {
+      "verify": {
+        "level": "fixed",
+        "note": "征片开始 2026-11-18 已过、截止 2027-01-31 未到，原「即将开放」与日期矛盾，已改「开放征集中」（2026-11-28 核对）"
+      }
+    },
+    "reczz28f47nZOXik": {
+      "verify": {
+        "level": "ok",
+        "note": "官方公告含报名 11-27、投稿 12-04 开启、截止 2027-01-07 23:59、投票 01-14、公布 01-24，与字段一致；≥60% 须 Neowow 制作（2026-11-28 核对）"
+      }
+    },
+    "reczz28f47qEDVGE": {
+      "verify": {
+        "level": "warn",
+        "note": "早鸟通道已开、双投稿邮箱可用，但征稿截止日与奖金官方均未公布（称以正式发布会为准），故状态「待公布」、截止留空（2026-11-28 核对）"
+      }
+    },
+    "reczz28Sf7FmPUyX": {
+      "verify": {
+        "level": "ok",
+        "note": "官方通稿与 AITOP 收录均写赛期 2026-10-26 ~ 2026-12-15、总奖金 18 万四赛道，与字段一致；报名截止官方仍未完全公示（2026-11-28 抽样核对）"
+      }
+    },
+    "reczz28Se8ubKhNn": {
+      "verify": {
+        "level": "warn",
+        "note": "官网 wuch.gov.cn 该文返回 403（防爬），curl/无头均无法读取，截止 2026-12-01 沿用原通告，建议人工浏览器复核（2026-11-28 抽样核对）"
+      }
+    },
+    "reczz28fVcwyz4fN": {
+      "verify": {
+        "level": "ok",
+        "note": "官方海报与石景山科委发布稿载明 11-29 10:00 开征、2027-01-31 24:00 截稿、3-15 公布入围、45 万名次奖（影视 15 万）＋5 万过程激励，与字段一致（2026-11-29 核对）"
+      }
+    },
+    "reczz28fVhlmLz4a": {
+      "verify": {
+        "level": "ok",
+        "note": "官方公告含征集截止「2026 年 12 月底」、评审权重与投稿邮箱 wfaigc@126.com，与字段一致；奖金金额公告未给（2026-11-29 核对）"
+      }
+    },
+    "reczz28fVho3IrLI": {
+      "verify": {
+        "level": "warn",
+        "note": "仅中新网福建报道：12 月启动报名、2027-01 复赛与 OPC 特训营；报名入口、截止与奖金均未公布（2026-11-29 核对）"
+      }
+    },
+    "recvtfIGJMkaQz": {
+      "verify": {
+        "level": "warn",
+        "note": "原官网 daseinfilmfestival.com 已失联（SSL 握手失败），官网字段改挂 FilmFreeway 官方页；FF 页列 2027-04-18 截止、≤15 分钟（2026-11-29 体检）"
+      }
+    },
+    "reczz28fVwYDcBGM": {
+      "verify": {
+        "level": "warn",
+        "note": "华阴市政府与三秦都市报、渭南日报、华山景区公众号四处一致：11-22 启动、2027-03-31 截止、四大方向三大类、10 万总奖金；视频时长与技术规格、分项金额、报名费均未公布（2026-11-29 核对）"
+      }
+    }
+  },
+  "change_reasons": {
+    "recvs8rH4WLBKp": {
+      "text": "档位：**单一档 12-31，非分档**。10-16 曾在 FilmFreeway 官方页读到 12-31；10-21 与 10-24 两次复核，该页 Dates & Deadlines 区块均未渲染，无法判断是官方撤下还是抓取失败 → 撤下日期改「待公布」，投前以 FF 当前页显示为准。",
+      "label": "待核实"
+    },
+    "recvsoUlbA6QlX": {
+      "text": "档位：单一档（原 2027-01-21 无官方出处，已撤）；官网**未公布任何档期（含分档）**：aifilmfest.ae 是 JS 空壳、FilmFreeway 页显示首届已关闭。",
+      "label": "官网未开放"
+    },
+    "recvtfH7oajt4R": {
+      "text": "档位：**单一批次**（原赛程 2026-05-26 ~ 11-26，无分档）。官网 dreamfield.top 已易主为无关站点（Dawnload），活动页与报名入口均不存在 → 撤下截止与入口，改「待公布」。",
+      "label": "入口失效"
+    },
+    "recvtfIGJM4hhb": {
+      "text": "档位：Final(Firm) Deadline（末档）；赛道：全部类别同档。2027-04-04 → 通知 04-11、活动 04-20；此前字段空缺、状态挂待公布，现补齐。",
+      "label": "补录档期"
+    },
+    "recvtDiykK3uZg": {
+      "text": "档位：单一档；官方**尚未发布 2026 届（含分档）**：官方赛事页只列历年已结束项，12-06 仅第三方预告且自承未经确认。",
+      "label": "官方未发布"
+    },
+    "recvtDiykKANpj": {
+      "text": "档位：官网**未公布任何档期（含分档）**；12-31 只有两家同源转载。官网 filmawards.ai 的 MUMBAI 站仍标 Soon（未开放），FilmFreeway 投递页实测 404 → 截止撤下、状态待公布。",
+      "label": "站点未开放"
+    },
+    "recvtDiykKWbDG": {
+      "text": "档位：单一档；官网只剩 2026 首届档案（05-17 已结束），**2027 届未公布任何档期（含分档）**。",
+      "label": "下届未上线"
+    },
+    "recvtIfhUxT7ot": {
+      "text": "档位：整届（第 52 届 9-15 截止、10-25 闭幕）；**第 53 届未公布任何档期（含分档）**，12-11 无官方依据。",
+      "label": "上届已闭幕"
+    },
+    "recvwdOjSlhvYz": {
+      "text": "档位：**无固定截止、滚动受理（无分档）**：可灵官方页明确没有投稿截止日，申报后 21 个工作日内回复；12-31 是第三方按年度窗口填的，不是官方截点。",
+      "label": "常年开放"
+    },
+    "recvtIfhUxY6cl": {
+      "text": "档位：最终档；**渠道差异**：FilmFreeway 11-20、Festhome Extended 11-13。10-21 只取 Festhome 把最晚可投日提前了 7 天，属误改，现按更晚的 FF 2026-11-20。",
+      "label": "日期订正"
+    },
+    "reczz28MYyLkDrAH": {
+      "text": "档位：单一注册截止（无早鸟 / 晚期分档）；赛道：四个官方品牌赛道、青年组 / 大学组 / 公开组三组**同一截止**。官网首页、Official Rules、Launch Timeline 三处一致为 2026-11-15；10-25 来自聚合站，差 21 天。",
+      "label": "核对更正"
+    },
+    "reczz28NIVALahqF": {
+      "text": "档位：单一档（该专项赛不设早鸟 / 延期档）；赛道：数智影像类（AIGC 专项，独立于主节其他赛道）。官网 articleDetail/2523 正文「截止时间：2026年12月21日17:00」；10-22 曾据海报 / 转载改成 12-20，与正文不符，10-24 改回 12-21 17:00。",
+      "label": "日期订正"
+    },
+    "reczz28Pl6HrPHkF": {
+      "text": "档位：Final（FF Deadlines 块唯一档，无早鸟 / 晚期）；赛道：六个类别同一档；2026-11-10 截止。此前只读正文、漏了整段档期表。",
+      "label": "核对更正"
+    },
+    "reczz28NIUoUZDbs": {
+      "text": "档位：**整体单一档延期**（不是某一分组或某条赛道单独调整），全赛事通用。原截止 2026-10-15 → 官方 10-15 当日宣布延至 **2026-10-28 23:59**；评审 10-29~31、获奖公示 11-13 随之顺延。",
+      "label": "日期订正"
+    },
+    "recvs8rH4WlDov": {
+      "text": "档位：Regular Deadline（FF 页仅列此一档，无早鸟 / 晚期）；赛道：亚洲 AIGC 国际电影单元（与主节其他单元分开评审）。FilmFreeway 官方页 2027 档期 Regular 2027-01-20、通知 2027-03-30、影展 05-19~25；此前官网未刊载而留空待公布，现按 FF 写入。",
+      "label": "补录档期"
+    },
+    "recvtIfhUx1uBc": {
+      "text": "档位：IFM 最终档（平台档期完整）。截止空 → 2027-06-16。投奖平台 id1048 时间线：早鸟 2026-08-13 → 最终 2027-06-16，通知 06-23；状态同步翻「开放征集中」。",
+      "label": "档期补全"
+    },
+    "recvwdOf2TR2tU": {
+      "text": "档位：November Deadline（按月滚动第 9 档，也是末档）；赛道：全部单元同档。FF 页已可见十档，末档 2026-11-30，通知与活动同为 12-15；此前因官网只写「November/December 2026」而留空。",
+      "label": "补全档期"
+    },
+    "reczz28PlOjQHaP3": {
+      "text": "档位：**双赛道同一档，官方未给具体日**；赛道：个人赛道（免费）与团体赛道（付费 / 3 人以上团队）并行。官方口径只到「10—11 月为创作征集期」，未说明是否分赛道设档，故截止留空、状态待公布。",
+      "label": "征集期待定"
+    },
+    "recvtIfhUxptdr": {
+      "text": "档位：新世界 early bird 10（平台十档）。截止空 → 2027-05-11。此前官网 404/Festhome 302 清空；该节在投奖平台重新上线（id1034），平台时间线最晚档 early bird 10 = 2027-05-11。",
+      "label": "恢复上线"
+    },
+    "reczz28RK8DCNMko": {
+      "text": "档位：单一档；赛道：两个征集类别（短片成片 / 短片剧本）**同一截止**，未分类设档。央广网 2026-10-26 原文「征集时间截至 2026 年 12 月 15 日……涵盖短片成片与短片剧本两大方向」；此前只发启动消息、截止留空。",
+      "label": "补录档期"
+    },
+    "reczz28Ow4R5fy41": {
+      "text": "档位：单一档（2027 届无分档）；**整届改期**：2026-11-30 → **2027-02-15**，开放日同步改为 2027-01-15、影展 04-22~25。",
+      "label": "补录档期"
+    },
+    "recvsoUlbAGggQ": {
+      "text": "档位：Late = Final 同日（2027-01-01 末档，无更高档）；赛道：16 个分类奖同档。**2027-03-01 是通知日，不是截止**——此前一度把 03-01 当末档，读取 Festhome 原始页后推翻，截止取 2027-01-01。",
+      "label": "核对更正"
+    },
+    "recvs8rH4WUeSB": {
+      "text": "档位：Final；赛道：Best AI Short Film。旧状态「已截止」/2026-12-01 → 新状态「开放征集中」/2026-12-02。FilmFreeway 搜索页 2026-12-02 显示 Submissions Open / Final Deadline: Today；详情页未再提取到 Deadlines 区块，官网 KEY DATTS 为空，按日期保守记 23:59。",
+      "label": "截止日修正"
+    },
+    "reczz28HJWV1H4Au": {
+      "text": "档位：Submissions Close（单一末档，无分档）；赛道：全部类别同档。官网 Timeline 原文 2026-12-20；原 11-20 来自 AKOOL 自家未更新的发布博客。",
+      "label": "核对更正"
+    },
+    "reczz28HkJ5dS91c": {
+      "text": "档位：Final Extended（末档，由 10-20 再延）；官网现行原文「Final Extended Deadline on 5 November 2026」；10-20 是延期前旧档期，10-19 曾据此误改。",
+      "label": "核对更正"
+    },
+    "reczz28MYyZBM7s4": {
+      "text": "档位：末档；早鸟 2027-01-01 → 常规 02-01 → 迟到 03-01 → **末档 2027-04-01**。此前字段空、状态挂待公布，现按 FF 逐档补全并按最早档起算为开放征集中。",
+      "label": "补全档期"
+    },
+    "reczz28Ow4R5hadY": {
+      "text": "档位：Regular（与 FF 的 Late 11-15 **取交集**、取早 11-01 作安全线）；这是渠道保守取值，不是官方分档差异。",
+      "label": "口径取交集"
+    },
+    "reczz28OwJEkdS13": {
+      "text": "档位：Extended（末档）；Opening 10-24 → Earlybird 11-15 → Regular 12-31 → Late 2027-01-25 → **Extended 2027-02-14**。上一季（Season 5）已于 2026-09-16 截止，此前档期留空。",
+      "label": "新季开档"
+    },
+    "recvtIfhUxEEFV": {
+      "text": "档位：Extended（末档）；Regular 12-10 → Late 2027-01-01 → **Extended 2027-01-21**。2027-01-31 是「Final Official Selections Announced」入围公布日，此前误当 Extended 写入。赛道：单一竞赛单元。",
+      "label": "日期订正"
+    },
+    "reczz28Ow4R5gnEX": {
+      "text": "档位：Regular（本轮末档，无 Late / Extended）；旧值 10-27 属上一轮次（Earlybird 10-21 / Regular 10-27）。赛道：全部类别同档，本轮 Regular 2026-11-21、通知 11-27、活动 2027-01-09。",
+      "label": "核对更正"
+    },
+    "recvsoUlbAefct": {
+      "text": "档位：**月度批次滚动，末档 Late Deadline**（上一批 2026-11-14 → 本批 **2026-12-10**）；赛道：**全部 AI 单元同档**（Best AI Feature/Short/Documentary/Animation/Experimental/Super Short 等，无分组差异）；阶段：**月度批次换批**，非延期。FF 页 2026-11-16 原文：Opening 11-15 → Earlybird 11-17 → Late 12-10 → Notification 12-15 → Event 12-30；上一批末档 11-14 已关，各节点整体后移一个周期。年度竞赛总截止 2027-07-30 不变，与月度批次并存分列。",
+      "label": "批次滚动"
+    },
+    "reczz28NIV3TEijI": {
+      "text": "档位：**单一投稿窗**（不分早鸟 / 晚期）；差异在渠道而非档位——官方通稿 / 海报写 11-15，实际收稿的 TapNow 活动页 event/67 倒计时为 **2026-11-14 23:00**。稿件经 TapNow 上传 + 飞书报名表提交，以平台计时为准，取早值 11-14 23:00。",
+      "label": "日期订正"
+    },
+    "reczz28OAXZEXCIb": {
+      "text": "档位：首轮征稿（整轮单一档，无分期）；赛道：漫剧 / 剧集全部单元同档。9-17 ~ **2026-11-08 23:59**；10-31 引自 AITOP100 早期报道，官方已延期。",
+      "label": "日期订正"
+    },
+    "reczz28S26OMvFdU": {
+      "text": "档位：Late(+10%) 末档（10-19 ~ 10-30）；类别：AI Craft（类别 59）。原 11-15 是「作品首次投放窗口终点」与「书面撤稿退费时限」，两者都不是投稿截止。",
+      "label": "日期订正"
+    },
+    "recvtIfhUxwJGQ": {
+      "text": "档位：拉加里加 Final Deadline 2。截止 2027-05-26 → 2027-05-06。FF 十一档末档 05-06，06-01 才通知、06-02 办活动；原值晚于末档 20 天。",
+      "label": "截止日修正"
+    },
+    "reczz28OZeQEbLB4": {
+      "text": "档位：Late（FilmFreeway 唯一末档）；赛道：全部 8 个类别同档；**旧 2026-10-20 → 新 2026-11-04**。FF 页 2026-10-29 渲染实测：Opening 08-20 / Earlybird 09-09 / Regular 09-30 / **Late 11-04** / 通知 11-06 / 活动 11-13，页面有 Submit Now；此前 10-20 为第三方旧档（当日 FF 403 反爬，未取到原表）。",
+      "label": "延期 15 天"
+    },
+    "recvtIfhUxTdGk": {
+      "text": "档位：奥洛特 Extended Deadline 2。截止 2027-06-09 → 2027-05-20。FF 末档 05-20，06-16 才通知；原值晚于末档 20 天。",
+      "label": "截止日修正"
+    },
+    "reczz28MYyZBMa7c": {
+      "text": "档位：Extended（FilmFreeway 末档）；赛道：四个类别同档；**旧 2026-10-20 → 新 2026-10-21**。FF 页渲染另有 Extended 10-21（官网只写 Close Oct 20），按多档取最晚采用 10-21；状态仍为已截止。",
+      "label": "截止 +1 天"
+    },
+    "reczz28Ow4R5hpmu": {
+      "text": "档位：单一 Final（无分档）；赛道：Best AI Film / Africa 2063 / Audience Choice 三类同档；**旧 2026-10-31 → 新 2026-11-30**。官网 Key Dates 原文：Submissions Open September 2026 → Final Submission Deadline November 30, 2026 → Official Selections December 2026 → Screening & Awards January 16, 2027；通知（11-19→12 月）与举办（11-28→2027-01-16）同步更正。",
+      "label": "延期 30 天"
+    },
+    "reczz28MYyZBLMWu": {
+      "text": "档位：Extended（五级阶梯末档）；赛道：短片与 AI 长片同档；**旧 2026-10-25（已截止）→ 新 2026-10-29（今日）**。Festhome Deadlines 原文：22 Jul Call → 22 Aug Early → 18 Sep Standard → 15 Oct Late → **29 Oct Extended** → 11-01 通知；10-26 复核时页面尚未显示该档。",
+      "label": "延期 4 天"
+    },
+    "recvstzYwt6Cq7": {
+      "text": "档位：Final（延期后末档）；赛道：AI Creative 单类别；**旧 2026-10-27（已截止）→ 新 2026-12-08**。官网 info 页顶部原文「EXTENDED DEADLINE: December 8, 2026」，首页 Current Award Competitions 标 12-08（剩 41 天）；页内 Deadlines 段仍留旧文属未同步。",
+      "label": "延期 42 天"
+    },
+    "reczz28S6ZaguiVL": {
+      "text": "档位：报名关（本场唯一公开入口）；赛道：12H 现场赛单一赛道；**旧「开放征集中 / 截止 2026-10-30 22:00」→ 新「已截止 / 报名截止 2026-10-25 24:00」**。TapNow 活动页 `/event/70` 原文：报名 10-25 24:00 截止、10-26 站内信公布入围、全场仅 20 队、比赛 10-29 10:00–22:00（厦门）、交片 10-30 22:00、10-31 颁奖；10-30 22:00 是参赛队交片时限，非公开报名截止。",
+      "label": "报名已截止"
+    },
+    "reczz28Ow4R5eRy5": {
+      "text": "档位：唯一 Deadline 档（FilmFreeway 无分档）；赛道：八个奖项同档，各 $10；**旧 2026-10-29 → 新 2026-11-03**。FF 页 Dates & Deadlines 原文「October 8, 2026 Opening Date / November 3, 2026 Deadline / November 5, 2026 Notification Date / November 15, 2026 Event Date」，Categories & Fees 显示 Submit Now、Standard $10；WebFetch 独立复核一致。原 10-29 为上一版页面日期，官方顺延 5 天。",
+      "label": "延期 5 天"
+    },
+    "recvtDiykKNkWh": {
+      "text": "档位：Late Deadline（**仅 3 个类别**，FF 页面标注 \"3 Categories\"、未列具体名单）；赛道：未标注具体 3 类，其余类别 11-01 已关；**旧 2026-11-01 → 新 2026-11-06**。FF 页 Dates & Deadlines 现为「June 25 Opening / November 1 Deadline / **November 6 Late Deadline 3 Categories** / November 29 Notification / December 7–9 Event」，页面有 Submit Now；Rules 正文仍写 6/25–11/1，属未同步，按平台档期表判定并将状态改回「开放征集中」。",
+      "label": "部分类别延期 5 天"
+    },
+    "reczz28Ow4R5hYCn": {
+      "text": "档位：Extended（末档）；赛道：八个类别同档；**旧 2026-11-17 → 新 2027-02-26**。FF 页 Dates & Deadlines 现为「July 15 Opening / Sept 1 Earlybird / Sept 27 Regular / **Feb 6, 2027 Late** / **Feb 26, 2027 Extended** / Feb 27 Notification / Mar 1 Event」；官网 worldaifilmfestival.com 首页英国站列在「FEBRUARY 2027」分组、日期 Coming soon。英国站整体改期到 2027 年 2—3 月，通知与举办同步后移。",
+      "label": "改期至 2027-02-26"
+    },
+    "reczz28Pm31QEMlv": {
+      "text": "档位：Late Deadline 与 Final Submission Deadline 合并为同一末档；赛道：全部类别；阶段：整体单一届次，非分组调整。2026-11-08 官网 paiffestival.com 与 Festhome 逐档双证：Final deadline 11-08、通知 11-20、影展 11-28。旧值 2026-11-20 实为通知日、旧通知 11-28 实为影展日，已一并更正；说明中「迟到 10-31 / 延长 11-20」旧档期全部删除。",
+      "label": "档期更正"
+    },
+    "reczz28QvNtxAhj8": {
+      "text": "档位：唯一投稿档（短片赛道与模板赛道同步）；赛道：两赛道同档；阶段：整体单一届次延期，非新一期、非分组调整。**旧 2026-11-09 24:00 → 新 2026-12-01 24:00**；结果公布 旧 11-20 → 新 12-09；社媒数据节点 旧 11-17 → 新 12-08。官方活动页 ai.58pic.com/events/short-film-challenge 于 2026-11-12 改版，赛程现为「投稿 10/15–12/1 24:00 / 社媒数据即日起–12/8 24:00 / 公布结果 12/9 / 公布后短剧制作」，页面仍标「第一期 · 投稿中」，故保持开放征集中、不另立新赛事。说明中全部旧日期已清理。",
+      "label": "档期更正"
+    },
+    "recvs8rH4WdMhk": {
+      "text": "档位：单一截止（Season 2 Timeline 提交窗口）；赛道：全部类别同档。2027-01-07 → 2027-01-08：官方写 11:45 PM PT，换算为北京 2027-01-08 15:45；原值按北京 01-07 23:59 保守记，现按官方时刻订正。",
+      "label": "日期订正"
+    },
+    "recvtfIGJMj3yu": {
+      "text": "档位：唯一档 Submission deadline；赛道：全部类别同档。2027-05-01 → 2027-05-02：官方写 23:59 CEST，换算为北京 2027-05-02 05:59；原值按北京 05-01 23:59 记，现按官方时区订正。",
+      "label": "日期订正"
+    },
+    "reczz28NIV3TDZbM": {
+      "text": "档位：**单一档（唯一截止，无分档）**；赛道：**AI Film Award 单元**（Summit 旗下 AI Music 等其它单元不适用）；旧值 2026-11-20 → 新值 **2026-12-05**。依据：官网 How it works 现标 SUBMISSION DEADLINE 5 DEC 2026；Top 10 12-15、Top 5 12-25、首映 2027-01-08~10 未变。官网只写日期（GST），字段按北京 12-05 23:59 取保守值。",
+      "label": "延期"
+    },
+    "reczz28Ow4R5iDlD": {
+      "text": "档位：**单一档**（Cue Xmas ’26 圣诞场，四个奖项共用同一截档）；赛道：AI 短片／AI 音乐视频／动画三类同档；旧值 2026-11-20 23:59（北京）→ 新值 **2026-11-21 12:59**（北京）。依据：官网写「November 20 · 11:59 PM ET」，11 月为 EST（UTC-5），换算后比原值晚 13 小时。",
+      "label": "时区修正"
+    },
+    "reczz28NoQbuBjvJ": {
+      "text": "档位：**单一档**（Regular 末档，无分档）；赛道：长片单元与 Indie Box 同档；旧值 2026-11-20 23:59:59（北京）→ 新值 **2026-11-20 23:00**（北京）。依据：官方规则写「2026-11-20 24:00 JST」，FF 页另提示「以 JST 为准、与 FF 显示不同」，JST 换算后比原值早 1 小时。",
+      "label": "时区修正"
+    },
+    "reczz28MYyLkG6ho": {
+      "text": "档位：**单一档**（AiShorts! 支线，无分档）；赛道：**剧情／动画／实验／MV 四单元同档**（非主竞赛六单元）；旧值 2026-11-18 24:00 → 新值 **2027-03-05 24:00**。依据：HiShorts! 官方延期公告——因第八届举办地变更、线下活动调整至 2027-04，AiShorts! 赛道征集同步延期；已投作品不受影响、无需重投。",
+      "label": "延期"
+    },
+    "reczz28QukpzCXUw": {
+      "text": "档位：**单一档**（Flick 未设早鸟/常规分档）；赛道：**AI 短片单元（1–20 分钟）**，与 AI 长片、AI 动画、竖屏剧等其它单元互不影响；旧值 2026-12-15 → 新值 **2027-01-15**。依据：官网 flick.art/festival 顶部横幅实测「SUBMIT BY 1.15.2027」，全页未出现 12.15；原 12-15 来自早期首页摘要，与现行口径不符。官网只给日期未给时刻，字段按北京 23:59 记。",
+      "label": "修正"
+    },
+    "recvtIfhUxNrgd": {
+      "text": "档位：走向荒野 末档 Paths of Glory。截止 2027-04-23 → 2027-04-01。FilmFreeway 十档（Godfather 06-03 起）末档 04-01，04-27 为通知日、04-28 为活动日；原值把通知周误当截止。",
+      "label": "截止日修正"
+    },
+    "recvtIfhUxDfLQ": {
+      "text": "档位：独立电影之家 Final Deadline。截止 2027-06-16 → 2027-05-28。FF 十档末档 05-28，06-22 才通知；原值晚于末档 19 天。",
+      "label": "截止日修正"
+    },
+    "recvsoUlbA5dMy": {
+      "text": "档位：Final；赛道：World AI Cinema Competition 全部 AI 类别。旧值 2026-12-19 → 新值 2026-12-15。官网当前页面明确 Final Film Submission Deadline: 15 December 2026；FilmFreeway 旧末档 12-19 不再采用。",
+      "label": "截止日修正"
+    },
+    "reczz28NIVALZyg1": {
+      "text": "档位：Berlin Gate 单一档。截止 2026-11-30 → 2026-11-21。Festhome 页明示 Call for entries 07-23 → Festival closed 11-21，通知 12-21、活动 2027-01-24；原 11-30 无来源，已按平台关闭日改并翻「已截止」。",
+      "label": "截止日修正"
+    },
+    "recvsoUlbAwipc": {
+      "text": "档位：LAAIMPA 月度批次（非年度单档）。原 2026-12-20 为 12 月批次；官网首页横幅「SUBMISSIONS CLOSED UNTIL NEW YEAR 2027」，批次暂停收片，截止清空、状态改「待公布」，2027 年恢复后重排。",
+      "label": "暂停收片"
+    },
+    "recvtIfhUxi8GR": {
+      "text": "档位：卡莱利亚 Earlybird 10（投奖平台完整十档）。截止 2027-06-03 → 2027-06-02。原值为 Festhome 存档（渠道已失效）；投奖平台 id1029 给出完整十档时间线，EB10=2027-06-02、通知 06-13、活动 06-14。",
+      "label": "档期存疑解除"
+    },
+    "reczz28fkqgHpkiS": {
+      "text": "档位：Badalona Indie Fest 最终2（平台八档）。截止空 → 2026-12-10。投奖平台 id711 时间线：早鸟 04-09 → 最终2 12-10，通知 12-14、活动 12-15~16。",
+      "label": "档期补全"
+    }
+  },
+  "cycle_status": {
+    "recvtIfhUxT7ot": "ended",
+    "recvtDiykKWbDG": "ended",
+    "recvtDiykKK8hH": "ended",
+    "recvtfH7oajt4R": "ended",
+    "recvsoUlbAPORa": "rolling",
+    "recvwdOjSlhvYz": "rolling",
+    "reczz28Pl6HrOghh": "ended",
+    "recvstzYwty6nP": "rolling",
+    "recvtIfhUxptdr": "ended",
+    "reczz28S26OMuntq": "ended"
   }
- },
- "change_reasons": {
-  "recvs8rH4WLBKp": {
-   "text": "档位：**单一档 12-31，非分档**。10-16 曾在 FilmFreeway 官方页读到 12-31；10-21 与 10-24 两次复核，该页 Dates & Deadlines 区块均未渲染，无法判断是官方撤下还是抓取失败 → 撤下日期改「待公布」，投前以 FF 当前页显示为准。",
-   "label": "待核实"
-  },
-  "recvsoUlbA6QlX": {
-   "text": "档位：单一档（原 2027-01-21 无官方出处，已撤）；官网**未公布任何档期（含分档）**：aifilmfest.ae 是 JS 空壳、FilmFreeway 页显示首届已关闭。",
-   "label": "官网未开放"
-  },
-  "recvtfH7oajt4R": {
-   "text": "档位：**单一批次**（原赛程 2026-05-26 ~ 11-26，无分档）。官网 dreamfield.top 已易主为无关站点（Dawnload），活动页与报名入口均不存在 → 撤下截止与入口，改「待公布」。",
-   "label": "入口失效"
-  },
-  "recvtfIGJM4hhb": {
-   "text": "档位：Final(Firm) Deadline（末档）；赛道：全部类别同档。2027-04-04 → 通知 04-11、活动 04-20；此前字段空缺、状态挂待公布，现补齐。",
-   "label": "补录档期"
-  },
-  "recvtDiykK3uZg": {
-   "text": "档位：单一档；官方**尚未发布 2026 届（含分档）**：官方赛事页只列历年已结束项，12-06 仅第三方预告且自承未经确认。",
-   "label": "官方未发布"
-  },
-  "recvtDiykKANpj": {
-   "text": "档位：官网**未公布任何档期（含分档）**；12-31 只有两家同源转载。官网 filmawards.ai 的 MUMBAI 站仍标 Soon（未开放），FilmFreeway 投递页实测 404 → 截止撤下、状态待公布。",
-   "label": "站点未开放"
-  },
-  "recvtDiykKWbDG": {
-   "text": "档位：单一档；官网只剩 2026 首届档案（05-17 已结束），**2027 届未公布任何档期（含分档）**。",
-   "label": "下届未上线"
-  },
-  "recvtIfhUxT7ot": {
-   "text": "档位：整届（第 52 届 9-15 截止、10-25 闭幕）；**第 53 届未公布任何档期（含分档）**，12-11 无官方依据。",
-   "label": "上届已闭幕"
-  },
-  "recvwdOjSlhvYz": {
-   "text": "档位：**无固定截止、滚动受理（无分档）**：可灵官方页明确没有投稿截止日，申报后 21 个工作日内回复；12-31 是第三方按年度窗口填的，不是官方截点。",
-   "label": "常年开放"
-  },
-  "recvtIfhUxY6cl": {
-   "text": "档位：最终档；**渠道差异**：FilmFreeway 11-20、Festhome Extended 11-13。10-21 只取 Festhome 把最晚可投日提前了 7 天，属误改，现按更晚的 FF 2026-11-20。",
-   "label": "日期订正"
-  },
-  "reczz28MYyLkDrAH": {
-   "text": "档位：单一注册截止（无早鸟 / 晚期分档）；赛道：四个官方品牌赛道、青年组 / 大学组 / 公开组三组**同一截止**。官网首页、Official Rules、Launch Timeline 三处一致为 2026-11-15；10-25 来自聚合站，差 21 天。",
-   "label": "核对更正"
-  },
-  "reczz28NIVALahqF": {
-   "text": "档位：单一档（该专项赛不设早鸟 / 延期档）；赛道：数智影像类（AIGC 专项，独立于主节其他赛道）。官网 articleDetail/2523 正文「截止时间：2026年12月21日17:00」；10-22 曾据海报 / 转载改成 12-20，与正文不符，10-24 改回 12-21 17:00。",
-   "label": "日期订正"
-  },
-  "reczz28Pl6HrPHkF": {
-   "text": "档位：Final（FF Deadlines 块唯一档，无早鸟 / 晚期）；赛道：六个类别同一档；2026-11-10 截止。此前只读正文、漏了整段档期表。",
-   "label": "核对更正"
-  },
-  "reczz28NIUoUZDbs": {
-   "text": "档位：**整体单一档延期**（不是某一分组或某条赛道单独调整），全赛事通用。原截止 2026-10-15 → 官方 10-15 当日宣布延至 **2026-10-28 23:59**；评审 10-29~31、获奖公示 11-13 随之顺延。",
-   "label": "日期订正"
-  },
-  "recvs8rH4WlDov": {
-   "text": "档位：Regular Deadline（FF 页仅列此一档，无早鸟 / 晚期）；赛道：亚洲 AIGC 国际电影单元（与主节其他单元分开评审）。FilmFreeway 官方页 2027 档期 Regular 2027-01-20、通知 2027-03-30、影展 05-19~25；此前官网未刊载而留空待公布，现按 FF 写入。",
-   "label": "补录档期"
-  },
-  "recvtIfhUx1uBc": {
-   "text": "档位：IFM 最终档（平台档期完整）。截止空 → 2027-06-16。投奖平台 id1048 时间线：早鸟 2026-08-13 → 最终 2027-06-16，通知 06-23；状态同步翻「开放征集中」。",
-   "label": "档期补全"
-  },
-  "recvwdOf2TR2tU": {
-   "text": "档位：November Deadline（按月滚动第 9 档，也是末档）；赛道：全部单元同档。FF 页已可见十档，末档 2026-11-30，通知与活动同为 12-15；此前因官网只写「November/December 2026」而留空。",
-   "label": "补全档期"
-  },
-  "reczz28PlOjQHaP3": {
-   "text": "档位：**双赛道同一档，官方未给具体日**；赛道：个人赛道（免费）与团体赛道（付费 / 3 人以上团队）并行。官方口径只到「10—11 月为创作征集期」，未说明是否分赛道设档，故截止留空、状态待公布。",
-   "label": "征集期待定"
-  },
-  "recvtIfhUxptdr": {
-   "text": "档位：新世界 early bird 10（平台十档）。截止空 → 2027-05-11。此前官网 404/Festhome 302 清空；该节在投奖平台重新上线（id1034），平台时间线最晚档 early bird 10 = 2027-05-11。",
-   "label": "恢复上线"
-  },
-  "reczz28RK8DCNMko": {
-   "text": "档位：单一档；赛道：两个征集类别（短片成片 / 短片剧本）**同一截止**，未分类设档。央广网 2026-10-26 原文「征集时间截至 2026 年 12 月 15 日……涵盖短片成片与短片剧本两大方向」；此前只发启动消息、截止留空。",
-   "label": "补录档期"
-  },
-  "reczz28Ow4R5fy41": {
-   "text": "档位：单一档（2027 届无分档）；**整届改期**：2026-11-30 → **2027-02-15**，开放日同步改为 2027-01-15、影展 04-22~25。",
-   "label": "补录档期"
-  },
-  "recvsoUlbAGggQ": {
-   "text": "档位：Late = Final 同日（2027-01-01 末档，无更高档）；赛道：16 个分类奖同档。**2027-03-01 是通知日，不是截止**——此前一度把 03-01 当末档，读取 Festhome 原始页后推翻，截止取 2027-01-01。",
-   "label": "核对更正"
-  },
-  "recvs8rH4WUeSB": {
-   "text": "档位：The Prompt 整体单一末档。截止 2026-12-20 → 2026-12-01。FilmFreeway Dates & Deadlines 只有 Earlybird 07-14 / Regular 09-01 / Late 12-01，之后为通知 2027-01-15 与活动 02-05；官网无延期公告。原 12-20 无来源，属旧值残留。",
-   "label": "截止日修正"
-  },
-  "reczz28HJWV1H4Au": {
-   "text": "档位：Submissions Close（单一末档，无分档）；赛道：全部类别同档。官网 Timeline 原文 2026-12-20；原 11-20 来自 AKOOL 自家未更新的发布博客。",
-   "label": "核对更正"
-  },
-  "reczz28HkJ5dS91c": {
-   "text": "档位：Final Extended（末档，由 10-20 再延）；官网现行原文「Final Extended Deadline on 5 November 2026」；10-20 是延期前旧档期，10-19 曾据此误改。",
-   "label": "核对更正"
-  },
-  "reczz28MYyZBM7s4": {
-   "text": "档位：末档；早鸟 2027-01-01 → 常规 02-01 → 迟到 03-01 → **末档 2027-04-01**。此前字段空、状态挂待公布，现按 FF 逐档补全并按最早档起算为开放征集中。",
-   "label": "补全档期"
-  },
-  "reczz28Ow4R5hadY": {
-   "text": "档位：Regular（与 FF 的 Late 11-15 **取交集**、取早 11-01 作安全线）；这是渠道保守取值，不是官方分档差异。",
-   "label": "口径取交集"
-  },
-  "reczz28OwJEkdS13": {
-   "text": "档位：Extended（末档）；Opening 10-24 → Earlybird 11-15 → Regular 12-31 → Late 2027-01-25 → **Extended 2027-02-14**。上一季（Season 5）已于 2026-09-16 截止，此前档期留空。",
-   "label": "新季开档"
-  },
-  "recvtIfhUxEEFV": {
-   "text": "档位：Extended（末档）；Regular 12-10 → Late 2027-01-01 → **Extended 2027-01-21**。2027-01-31 是「Final Official Selections Announced」入围公布日，此前误当 Extended 写入。赛道：单一竞赛单元。",
-   "label": "日期订正"
-  },
-  "reczz28Ow4R5gnEX": {
-   "text": "档位：Regular（本轮末档，无 Late / Extended）；旧值 10-27 属上一轮次（Earlybird 10-21 / Regular 10-27）。赛道：全部类别同档，本轮 Regular 2026-11-21、通知 11-27、活动 2027-01-09。",
-   "label": "核对更正"
-  },
-  "recvsoUlbAefct": {
-   "text": "档位：**月度批次滚动，末档 Late Deadline**（上一批 2026-11-14 → 本批 **2026-12-10**）；赛道：**全部 AI 单元同档**（Best AI Feature/Short/Documentary/Animation/Experimental/Super Short 等，无分组差异）；阶段：**月度批次换批**，非延期。FF 页 2026-11-16 原文：Opening 11-15 → Earlybird 11-17 → Late 12-10 → Notification 12-15 → Event 12-30；上一批末档 11-14 已关，各节点整体后移一个周期。年度竞赛总截止 2027-07-30 不变，与月度批次并存分列。",
-   "label": "批次滚动"
-  },
-  "reczz28NIV3TEijI": {
-   "text": "档位：**单一投稿窗**（不分早鸟 / 晚期）；差异在渠道而非档位——官方通稿 / 海报写 11-15，实际收稿的 TapNow 活动页 event/67 倒计时为 **2026-11-14 23:00**。稿件经 TapNow 上传 + 飞书报名表提交，以平台计时为准，取早值 11-14 23:00。",
-   "label": "日期订正"
-  },
-  "reczz28OAXZEXCIb": {
-   "text": "档位：首轮征稿（整轮单一档，无分期）；赛道：漫剧 / 剧集全部单元同档。9-17 ~ **2026-11-08 23:59**；10-31 引自 AITOP100 早期报道，官方已延期。",
-   "label": "日期订正"
-  },
-  "reczz28S26OMvFdU": {
-   "text": "档位：Late(+10%) 末档（10-19 ~ 10-30）；类别：AI Craft（类别 59）。原 11-15 是「作品首次投放窗口终点」与「书面撤稿退费时限」，两者都不是投稿截止。",
-   "label": "日期订正"
-  },
-  "recvtIfhUxwJGQ": {
-   "text": "档位：拉加里加 Final Deadline 2。截止 2027-05-26 → 2027-05-06。FF 十一档末档 05-06，06-01 才通知、06-02 办活动；原值晚于末档 20 天。",
-   "label": "截止日修正"
-  },
-  "reczz28OZeQEbLB4": {
-   "text": "档位：Late（FilmFreeway 唯一末档）；赛道：全部 8 个类别同档；**旧 2026-10-20 → 新 2026-11-04**。FF 页 2026-10-29 渲染实测：Opening 08-20 / Earlybird 09-09 / Regular 09-30 / **Late 11-04** / 通知 11-06 / 活动 11-13，页面有 Submit Now；此前 10-20 为第三方旧档（当日 FF 403 反爬，未取到原表）。",
-   "label": "延期 15 天"
-  },
-  "recvtIfhUxTdGk": {
-   "text": "档位：奥洛特 Extended Deadline 2。截止 2027-06-09 → 2027-05-20。FF 末档 05-20，06-16 才通知；原值晚于末档 20 天。",
-   "label": "截止日修正"
-  },
-  "reczz28MYyZBMa7c": {
-   "text": "档位：Extended（FilmFreeway 末档）；赛道：四个类别同档；**旧 2026-10-20 → 新 2026-10-21**。FF 页渲染另有 Extended 10-21（官网只写 Close Oct 20），按多档取最晚采用 10-21；状态仍为已截止。",
-   "label": "截止 +1 天"
-  },
-  "reczz28Ow4R5hpmu": {
-   "text": "档位：单一 Final（无分档）；赛道：Best AI Film / Africa 2063 / Audience Choice 三类同档；**旧 2026-10-31 → 新 2026-11-30**。官网 Key Dates 原文：Submissions Open September 2026 → Final Submission Deadline November 30, 2026 → Official Selections December 2026 → Screening & Awards January 16, 2027；通知（11-19→12 月）与举办（11-28→2027-01-16）同步更正。",
-   "label": "延期 30 天"
-  },
-  "reczz28MYyZBLMWu": {
-   "text": "档位：Extended（五级阶梯末档）；赛道：短片与 AI 长片同档；**旧 2026-10-25（已截止）→ 新 2026-10-29（今日）**。Festhome Deadlines 原文：22 Jul Call → 22 Aug Early → 18 Sep Standard → 15 Oct Late → **29 Oct Extended** → 11-01 通知；10-26 复核时页面尚未显示该档。",
-   "label": "延期 4 天"
-  },
-  "recvstzYwt6Cq7": {
-   "text": "档位：Final（延期后末档）；赛道：AI Creative 单类别；**旧 2026-10-27（已截止）→ 新 2026-12-08**。官网 info 页顶部原文「EXTENDED DEADLINE: December 8, 2026」，首页 Current Award Competitions 标 12-08（剩 41 天）；页内 Deadlines 段仍留旧文属未同步。",
-   "label": "延期 42 天"
-  },
-  "reczz28S6ZaguiVL": {
-   "text": "档位：报名关（本场唯一公开入口）；赛道：12H 现场赛单一赛道；**旧「开放征集中 / 截止 2026-10-30 22:00」→ 新「已截止 / 报名截止 2026-10-25 24:00」**。TapNow 活动页 `/event/70` 原文：报名 10-25 24:00 截止、10-26 站内信公布入围、全场仅 20 队、比赛 10-29 10:00–22:00（厦门）、交片 10-30 22:00、10-31 颁奖；10-30 22:00 是参赛队交片时限，非公开报名截止。",
-   "label": "报名已截止"
-  },
-  "reczz28Ow4R5eRy5": {
-   "text": "档位：唯一 Deadline 档（FilmFreeway 无分档）；赛道：八个奖项同档，各 $10；**旧 2026-10-29 → 新 2026-11-03**。FF 页 Dates & Deadlines 原文「October 8, 2026 Opening Date / November 3, 2026 Deadline / November 5, 2026 Notification Date / November 15, 2026 Event Date」，Categories & Fees 显示 Submit Now、Standard $10；WebFetch 独立复核一致。原 10-29 为上一版页面日期，官方顺延 5 天。",
-   "label": "延期 5 天"
-  },
-  "recvtDiykKNkWh": {
-   "text": "档位：Late Deadline（**仅 3 个类别**，FF 页面标注 \"3 Categories\"、未列具体名单）；赛道：未标注具体 3 类，其余类别 11-01 已关；**旧 2026-11-01 → 新 2026-11-06**。FF 页 Dates & Deadlines 现为「June 25 Opening / November 1 Deadline / **November 6 Late Deadline 3 Categories** / November 29 Notification / December 7–9 Event」，页面有 Submit Now；Rules 正文仍写 6/25–11/1，属未同步，按平台档期表判定并将状态改回「开放征集中」。",
-   "label": "部分类别延期 5 天"
-  },
-  "reczz28Ow4R5hYCn": {
-   "text": "档位：Extended（末档）；赛道：八个类别同档；**旧 2026-11-17 → 新 2027-02-26**。FF 页 Dates & Deadlines 现为「July 15 Opening / Sept 1 Earlybird / Sept 27 Regular / **Feb 6, 2027 Late** / **Feb 26, 2027 Extended** / Feb 27 Notification / Mar 1 Event」；官网 worldaifilmfestival.com 首页英国站列在「FEBRUARY 2027」分组、日期 Coming soon。英国站整体改期到 2027 年 2—3 月，通知与举办同步后移。",
-   "label": "改期至 2027-02-26"
-  },
-  "reczz28Pm31QEMlv": {
-   "text": "档位：Late Deadline 与 Final Submission Deadline 合并为同一末档；赛道：全部类别；阶段：整体单一届次，非分组调整。2026-11-08 官网 paiffestival.com 与 Festhome 逐档双证：Final deadline 11-08、通知 11-20、影展 11-28。旧值 2026-11-20 实为通知日、旧通知 11-28 实为影展日，已一并更正；说明中「迟到 10-31 / 延长 11-20」旧档期全部删除。",
-   "label": "档期更正"
-  },
-  "reczz28QvNtxAhj8": {
-   "text": "档位：唯一投稿档（短片赛道与模板赛道同步）；赛道：两赛道同档；阶段：整体单一届次延期，非新一期、非分组调整。**旧 2026-11-09 24:00 → 新 2026-12-01 24:00**；结果公布 旧 11-20 → 新 12-09；社媒数据节点 旧 11-17 → 新 12-08。官方活动页 ai.58pic.com/events/short-film-challenge 于 2026-11-12 改版，赛程现为「投稿 10/15–12/1 24:00 / 社媒数据即日起–12/8 24:00 / 公布结果 12/9 / 公布后短剧制作」，页面仍标「第一期 · 投稿中」，故保持开放征集中、不另立新赛事。说明中全部旧日期已清理。",
-   "label": "档期更正"
-  },
-  "recvs8rH4WdMhk": {
-   "text": "档位：单一截止（Season 2 Timeline 提交窗口）；赛道：全部类别同档。2027-01-07 → 2027-01-08：官方写 11:45 PM PT，换算为北京 2027-01-08 15:45；原值按北京 01-07 23:59 保守记，现按官方时刻订正。",
-   "label": "日期订正"
-  },
-  "recvtfIGJMj3yu": {
-   "text": "档位：唯一档 Submission deadline；赛道：全部类别同档。2027-05-01 → 2027-05-02：官方写 23:59 CEST，换算为北京 2027-05-02 05:59；原值按北京 05-01 23:59 记，现按官方时区订正。",
-   "label": "日期订正"
-  },
-  "reczz28NIV3TDZbM": {
-   "text": "档位：**单一档（唯一截止，无分档）**；赛道：**AI Film Award 单元**（Summit 旗下 AI Music 等其它单元不适用）；旧值 2026-11-20 → 新值 **2026-12-05**。依据：官网 How it works 现标 SUBMISSION DEADLINE 5 DEC 2026；Top 10 12-15、Top 5 12-25、首映 2027-01-08~10 未变。官网只写日期（GST），字段按北京 12-05 23:59 取保守值。",
-   "label": "延期"
-  },
-  "reczz28Ow4R5iDlD": {
-   "text": "档位：**单一档**（Cue Xmas ’26 圣诞场，四个奖项共用同一截档）；赛道：AI 短片／AI 音乐视频／动画三类同档；旧值 2026-11-20 23:59（北京）→ 新值 **2026-11-21 12:59**（北京）。依据：官网写「November 20 · 11:59 PM ET」，11 月为 EST（UTC-5），换算后比原值晚 13 小时。",
-   "label": "时区修正"
-  },
-  "reczz28NoQbuBjvJ": {
-   "text": "档位：**单一档**（Regular 末档，无分档）；赛道：长片单元与 Indie Box 同档；旧值 2026-11-20 23:59:59（北京）→ 新值 **2026-11-20 23:00**（北京）。依据：官方规则写「2026-11-20 24:00 JST」，FF 页另提示「以 JST 为准、与 FF 显示不同」，JST 换算后比原值早 1 小时。",
-   "label": "时区修正"
-  },
-  "reczz28MYyLkG6ho": {
-   "text": "档位：**单一档**（AiShorts! 支线，无分档）；赛道：**剧情／动画／实验／MV 四单元同档**（非主竞赛六单元）；旧值 2026-11-18 24:00 → 新值 **2027-03-05 24:00**。依据：HiShorts! 官方延期公告——因第八届举办地变更、线下活动调整至 2027-04，AiShorts! 赛道征集同步延期；已投作品不受影响、无需重投。",
-   "label": "延期"
-  },
-  "reczz28QukpzCXUw": {
-   "text": "档位：**单一档**（Flick 未设早鸟/常规分档）；赛道：**AI 短片单元（1–20 分钟）**，与 AI 长片、AI 动画、竖屏剧等其它单元互不影响；旧值 2026-12-15 → 新值 **2027-01-15**。依据：官网 flick.art/festival 顶部横幅实测「SUBMIT BY 1.15.2027」，全页未出现 12.15；原 12-15 来自早期首页摘要，与现行口径不符。官网只给日期未给时刻，字段按北京 23:59 记。",
-   "label": "修正"
-  },
-  "recvtIfhUxNrgd": {
-   "text": "档位：走向荒野 末档 Paths of Glory。截止 2027-04-23 → 2027-04-01。FilmFreeway 十档（Godfather 06-03 起）末档 04-01，04-27 为通知日、04-28 为活动日；原值把通知周误当截止。",
-   "label": "截止日修正"
-  },
-  "recvtIfhUxDfLQ": {
-   "text": "档位：独立电影之家 Final Deadline。截止 2027-06-16 → 2027-05-28。FF 十档末档 05-28，06-22 才通知；原值晚于末档 19 天。",
-   "label": "截止日修正"
-  },
-  "recvsoUlbA5dMy": {
-   "text": "档位：JIFF 世界AI电影竞赛 Final deadline。截止 2026-12-05 → 2026-12-19。FF 档期 Opening 02-27 / Early Bird 08-15 / Regular 09-15 / Late 10-15 / Extended 11-15 / Final 12-19，通知 12-21；官网通稿写的 12-15 早于平台末档。",
-   "label": "截止日修正"
-  },
-  "reczz28NIVALZyg1": {
-   "text": "档位：Berlin Gate 单一档。截止 2026-11-30 → 2026-11-21。Festhome 页明示 Call for entries 07-23 → Festival closed 11-21，通知 12-21、活动 2027-01-24；原 11-30 无来源，已按平台关闭日改并翻「已截止」。",
-   "label": "截止日修正"
-  },
-  "recvsoUlbAwipc": {
-   "text": "档位：LAAIMPA 月度批次（非年度单档）。原 2026-12-20 为 12 月批次；官网首页横幅「SUBMISSIONS CLOSED UNTIL NEW YEAR 2027」，批次暂停收片，截止清空、状态改「待公布」，2027 年恢复后重排。",
-   "label": "暂停收片"
-  },
-  "recvtIfhUxi8GR": {
-   "text": "档位：卡莱利亚 Earlybird 10（投奖平台完整十档）。截止 2027-06-03 → 2027-06-02。原值为 Festhome 存档（渠道已失效）；投奖平台 id1029 给出完整十档时间线，EB10=2027-06-02、通知 06-13、活动 06-14。",
-   "label": "档期存疑解除"
-  },
-  "reczz28fkqgHpkiS": {
-   "text": "档位：Badalona Indie Fest 最终2（平台八档）。截止空 → 2026-12-10。投奖平台 id711 时间线：早鸟 04-09 → 最终2 12-10，通知 12-14、活动 12-15~16。",
-   "label": "档期补全"
-  }
- },
- "cycle_status": {
-  "recvtIfhUxT7ot": "ended",
-  "recvtDiykKWbDG": "ended",
-  "recvtDiykKK8hH": "ended",
-  "recvtfH7oajt4R": "ended",
-  "recvsoUlbAPORa": "rolling",
-  "recvwdOjSlhvYz": "rolling",
-  "reczz28Pl6HrOghh": "ended",
-  "recvstzYwty6nP": "rolling",
-  "recvtIfhUxptdr": "ended",
-  "reczz28S26OMuntq": "ended"
- }
 }
