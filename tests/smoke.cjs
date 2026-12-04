@@ -3,7 +3,7 @@ const { JSDOM } = require("jsdom");
 const fs = require("fs"), path = require("path");
 const pub = path.join(__dirname, "..", "public");
 const html = fs.readFileSync(path.join(pub, "index.html"), "utf8")
-  .replace('<script src="data/data.js"></script>', () => `<script>${fs.readFileSync(path.join(pub, "data/data.js"), "utf8")}</script>`)
+  .replace(/<script src="data\/data\.js(?:\?v=[^"]*)?"[^>]*><\/script>/, () => `<script>${fs.readFileSync(path.join(pub, "data/data.js"), "utf8")}</script>`)
   .replace(/<script src="assets\/app\.js(?:\?v=\d+)?"[^>]*><\/script>/, () => `<script>${fs.readFileSync(path.join(pub, "assets/app.js"), "utf8")}</script>`);
 const errors = [];
 const dom = new JSDOM(html, { runScripts: "dangerously", url: "http://localhost/#/home", pretendToBeVisual: true,
@@ -44,6 +44,7 @@ const byText = (sel, t) => $$(sel).find(e => (e.textContent || "").includes(t));
   go("#/contests"); await wait(80);
   const n0 = $$("#rows > *").length;
   ok(n0 > 50, `全部赛事 ${n0} 条`);
+  ok($("#view .list-head"), "列表视图带列标题");
   const chip = byText(".chip", "免费报名");
   ok(!!chip, "筛选：免费报名");
   if (chip) { chip.click(); await wait(80); const n1 = $$("#rows > *").length; ok(n1 > 0 && n1 < n0, `免费筛选 ${n0} → ${n1}`); }
@@ -59,6 +60,11 @@ const byText = (sel, t) => $$(sel).find(e => (e.textContent || "").includes(t));
   d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" })); await wait(80);
   ok(!$("#drawer").classList.contains("on"), "Esc 关闭详情");
 
+  go("#/review"); await wait(100);
+  ok($$("#view .rv").length > 0, `待核对队列 ${$$("#view .rv").length} 条`);
+  ok($$("#view .review-kpi").length === 7, "待核对原因统计");
+  ok(A.contests.some(c => c.site && !c.submit), "数据保留缺投递入口的事实");
+
   go("#/calendar"); await wait(80);
   ok($$("#view .cell").length >= 28, `日历 ${$$("#view .cell").length} 格 · 事件 ${$$("#view .ev").length}`);
   ok($$("#view .agenda > *").length > 0, "本月截止清单");
@@ -71,6 +77,7 @@ const byText = (sel, t) => $$(sel).find(e => (e.textContent || "").includes(t));
 
   go("#/brief"); await wait(80);
   ok($("#view .paper"), "简报正文");
+  ok($("#cardLd .share-empty"), "简报预览空状态");
   ok($$("#view .pi").length > 3, `简报条目 ${$$("#view .pi").length}`);
   ok($$("#view [data-copy], #view .btn").length > 0, "简报复制/打印入口");
 
@@ -93,11 +100,13 @@ const byText = (sel, t) => $$(sel).find(e => (e.textContent || "").includes(t));
   go("#/contests?new=7&sort=new"); await wait(100);
   { const n = $$("#rows > *").length; ok(n >= 0 && $('#view [data-f="new"].on'), `上新筛选 近 7 天 ${n} 条`); }
   go("#/timeline"); await wait(120);
-  { const n = $$("#view .tl-r").length; ok(n > 20, `时间线全景 ${n} 行`); ok($("#view .tl-now") && $("#view .tk.today"), "时间线今天标线"); }
-  go("#/timeline?zoom=all&past=1"); await wait(100); ok($$("#view .tl-r.past").length > 0, "时间线含已截止");
-  go("#/timeline?grade=SA"); await wait(100); ok($$("#view .tl-r").length > 0 && $$("#view .tl-r").every(r => /\b[SA]\b/.test(r.querySelector(".g").textContent)), "时间线按分级筛选");
+  { const n = $$("#view .tls-card").length; ok(n > 20, `时间线截止流 ${n} 张卡片`); ok($$("#view .tls-date").length > 3 && $("#view .tls-month-h"), "时间线按月份与日期分组"); }
+  { const sa = byText("#view .chip", "S + A"); if (sa) { sa.click(); await wait(100); ok(/grade=SA/.test(w.location.hash) && $$("#view .tls-card").every(r => /\b[SA]\b/.test(r.querySelector(".g").textContent)), "时间线点击 S + A 筛选"); } }
+  go("#/timeline?range=all&past=1"); await wait(100); ok($$("#view .tls-card.past").length > 0, "时间线含近 30 天已截止");
+  go("#/timeline?grade=SA"); await wait(100); ok($$("#view .tls-card").length > 0 && $$("#view .tls-card").every(r => /\b[SA]\b/.test(r.querySelector(".g").textContent)), "时间线按分级筛选");
+  go("#/timeline?mode=months"); await wait(100); ok($$("#view .tls-month-card").length > 3, `月份分布 ${$$("#view .tls-month-card").length} 个月`);
   go("#/timeline?mode=feed"); await wait(120); ok($$("#view .fd-day").length > 0 && $("#fd-today"), `每日动态 ${$$("#view .fd-day").length} 天`);
-  go("#/timeline"); await wait(80); $("#view .tl-r").click(); await wait(150); ok($("#drawer").classList.contains("on"), "时间线点击打开详情");
+  go("#/timeline"); await wait(80); $("#view .tls-card").click(); await wait(150); ok($("#drawer").classList.contains("on"), "时间线点击打开详情");
   d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" })); await wait(60);
 
   go("#/festivals"); await wait(80);
@@ -117,6 +126,13 @@ const byText = (sel, t) => $$(sel).find(e => (e.textContent || "").includes(t));
     go("#/c/" + siteOnly.id); await wait(200);
     const cta = $("#drawer .dr-foot .btn.pri");
     ok(cta && /查看官网/.test(cta.textContent), "仅有官网入口时按钮标注：" + (cta ? cta.textContent.trim() : "无"));
+    d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" })); await wait(60);
+  }
+  const noSubmit = A.contests.find(c => c.site && !c.submit);
+  if (noSubmit) {
+    go("#/c/" + noSubmit.id); await wait(200);
+    const cta = $("#drawer .dr-foot .btn.pri");
+    ok(cta && /查看官网/.test(cta.textContent) && /https?:/.test(cta.href), "缺投递入口时回退官网：" + (cta ? cta.textContent.trim() : "无"));
     d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" })); await wait(60);
   }
 

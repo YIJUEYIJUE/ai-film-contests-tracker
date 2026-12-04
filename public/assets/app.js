@@ -1,4 +1,4 @@
-/* AI赛事助手 v6 —— 以赛事为中心的单页应用（无第三方依赖）
+/* AI赛事助手 v9 —— 以赛事为中心的单页应用（无第三方依赖）
    需求见 docs/01-功能文档.md；数据见 window.AIC（scripts/build.py 生成） */
 (() => {
 "use strict";
@@ -71,6 +71,20 @@ const GN = { S: "顶级", A: "优先投", B: "值得投", C: "按需投" };
 const GCOL = () => { const cs = getComputedStyle(document.documentElement); return { S: cs.getPropertyValue("--gS").trim(), A: cs.getPropertyValue("--gA").trim(), B: cs.getPropertyValue("--gB").trim(), C: cs.getPropertyValue("--gC").trim() }; };
 const isOpen = c => c.status !== "closed" && c.cycle !== "ended" && (daysLeft(c) == null || daysLeft(c) >= 0);
 const isFree = c => /^(免费|0元|￥0|¥0)/.test(c.fee);
+const feeUnverified = c => /未核实|未公布|未列|见报名页|见 FF|以 FilmFreeway|以FF|未在公开正文|官网未载明/.test(String(c.fee || ""));
+// 待核对队列：只暴露当前站点数据里能够客观判断的问题，不把「官方没公布奖金」之类的正常状态算成错误。
+const reviewReasons = c => {
+  const rs = [];
+  if (c.verified === "warn") rs.push("核验警示");
+  if (c.status === "pending" || c.status === "soon") rs.push("档期待公布");
+  if (isOpen(c) && !safeUrl(c.site)) rs.push("缺官网");
+  if (isOpen(c) && !safeUrl(c.submit)) rs.push("缺投递");
+  if (isOpen(c) && !c.deadline) rs.push("缺截止");
+  if (isOpen(c) && feeUnverified(c)) rs.push("费用未核实");
+  return rs;
+};
+const reviewItems = () => C.map(c => ({ c, reasons: reviewReasons(c) })).filter(x => x.reasons.length);
+const REVIEW_ORDER = ["核验警示", "档期待公布", "缺官网", "缺投递", "缺截止", "费用未核实"];
 const NOCASH = /^(无现金|非现金|无固定现金|非奖金制|官方未公布|未公布|待核实|积分非现金|荣誉|数字桂冠|无（|无$)/;
 const hasCash = c => !NOCASH.test(c.prize) && !/无现金|非现金|不设现金/.test(c.prize) && /[¥￥$€£₹]|\d\s*万|\d\s*元|美元|澳元|港元|现金/.test(c.prize);
 const FX = { usd: 7.1, eur: 7.8, gbp: 9.2, aud: 4.7, hkd: 0.91, inr: 0.085 };
@@ -155,8 +169,8 @@ function row(c, q = "") {
   return `<div class="row ${l != null && l < 0 ? "past" : ""}" data-open="${c.id}" tabindex="0" role="button" aria-label="${esc(c.name)}">
     ${daysBox(c)}
     <div class="row-main"><div class="row-t">${gB(c)}<h3>${hl(c.name, q)}</h3>${tags(c)}</div>
-      <div class="row-m"><span>${I.pin}${esc(c.region || "地区未注明")}</span><span>${I.ticket}${esc(c.fee)}</span></div>${c.organizer ? `<div class="row-org" title="${esc(c.organizer)}">${esc(c.organizer)}</div>` : ""}</div>
-    <div class="row-prize" title="${esc(c.prize)}"><em>${cashCNY(c) > 1 ? cnyLabel(c) : "最高奖励"}</em>${esc(c.prize)}</div>
+      <div class="row-m"><span class="row-region" title="${esc(c.region || "地区未注明")}">${I.pin}${esc(c.region || "地区未注明")}</span><span class="row-fee" title="${esc(c.fee)}">${I.ticket}${esc(cut(c.fee, 46))}</span></div>${c.organizer ? `<div class="row-org" title="${esc(c.organizer)}">${esc(c.organizer)}</div>` : ""}</div>
+    <div class="row-prize" title="${esc(c.prize)}">${cashCNY(c) > 1 ? `<span class="cny">${cnyLabel(c)}</span>` : ""}${esc(c.prize)}</div>
     ${favBtn(c)}</div>`;
 }
 function card(c) {
@@ -175,7 +189,7 @@ const more = (href, t = "查看全部") => `<a class="more" href="${href}">${t}$
 
 /* ═════════ 路由 ═════════ */
 const ROUTES = [
-  { k: "home", n: "截止雷达", i: "radar" }, { k: "contests", n: "全部赛事", i: "list" }, { k: "timeline", n: "时间线", i: "timeline" }, { k: "calendar", n: "截止日历", i: "cal" },
+  { k: "home", n: "截止雷达", i: "radar" }, { k: "contests", n: "全部赛事", i: "list" }, { k: "review", n: "待核对", i: "alert" }, { k: "timeline", n: "时间线", i: "timeline" }, { k: "calendar", n: "截止日历", i: "cal" },
   { k: "insights", n: "数据洞察", i: "chart" }, { k: "brief", n: "今日简报", i: "doc" }, { k: "festivals", n: "知名电影节", i: "globe" }, { k: "about", n: "收录与分级", i: "info" },
 ];
 const safeDec = s => { try { return decodeURIComponent(s); } catch { return s; } };
@@ -207,7 +221,13 @@ V.home = () => {
   const sa = L.filter(c => G[c.grade] <= 1), free = L.filter(isFree);
   const fc = L.filter(c => isFree(c) && hasCash(c));
   const sel = R.params.day || "";
-  const hot = dated.slice(0, 5);
+  const b = briefData();
+  const dueIds = new Set(b.due.map(c => c.id));
+  const hotNext = dated.filter(c => !dueIds.has(c.id));
+  const hot = (hotNext.length ? hotNext : dated).slice(0, 5);
+  const hotTitle = hotNext.length ? "随后截止" : "即将截止";
+  const review = reviewItems();
+  const reviewCount = Object.fromEntries(REVIEW_ORDER.map(k => [k, review.filter(x => x.reasons.includes(k)).length]));
   const RK = ["rk1", "rk2", "rk3"];
   const left = c => { const l = daysLeft(c); return l === 0 ? "今天" : l + " 天"; };
   let tl = "";
@@ -231,16 +251,17 @@ V.home = () => {
       <div class="fi-tags">${isFree(c) ? "" : `<span>报名 ${esc(cut(c.fee, 22))}</span>`}${tags(c, 4)}</div>
       <div class="fi-why"><span>最高奖励：</span>${esc(c.prize)}${cashCNY(c) > 1 ? `<em>${cnyLabel(c)}</em>` : ""}</div>
     </article></li>`;
+  const li = (c, mode) => `<li><a data-open="${c.id}" tabindex="0" role="button">${gB(c)}<span class="duo-t">${esc(c.name)}</span><span class="duo-m ${mode === "due" ? urg(daysLeft(c)) : "acc"}">${mode === "due" ? (daysLeft(c) === 0 ? "今天" : daysLeft(c) + " 天") : md(c.added)}</span></a></li>`;
+  const box = (cls, t, a, mode, href, e) => `<div class="duo-c ${cls}"><div class="duo-h"><b>${t}</b><em class="num">${a.length}</em><a href="${href}">全部${I.r}</a></div>${a.length ? `<ol>${a.slice(0, 5).map(c => li(c, mode)).join("")}</ol>` : `<p class="duo-e">${e}</p>`}</div>`;
   return `
-  <div class="page-h"><div class="kicker"><i></i>截止雷达</div>
+  <div class="page-h page-h-action"><div><div class="kicker"><i></i>截止雷达</div>
     <h1>${w3.length ? `${w3.length} 个赛事将在 3 天内截止` : w7.length ? `本周有 ${w7.length} 个赛事截止` : "近期没有赛事截止"}</h1>
     <p class="lede">${T0.getMonth() + 1}月${T0.getDate()}日 周${WD[T0.getDay()]} · 未截止 ${L.length} 个 AI 影像赛事（在征 ${L.filter(c => c.status === "open" || c.status === "soon").length} · 待公布 ${L.filter(c => c.status === "pending").length}），截止日以主办方官网为准。</p></div>
-  ${(() => { const b = briefData(); const li = (c, mode) => `<li><a data-open="${c.id}" tabindex="0" role="button">${gB(c)}<span class="duo-t">${esc(c.name)}</span><span class="duo-m ${mode === "due" ? urg(daysLeft(c)) : "acc"}">${mode === "due" ? (daysLeft(c) === 0 ? "今天" : daysLeft(c) + " 天") : md(c.added)}</span></a></li>`;
-    const box = (cls, t, a, mode, href, e) => `<div class="duo-c ${cls}"><div class="duo-h"><b>${t}</b><em class="num">${a.length}</em><a href="${href}">全部${I.r}</a></div>${a.length ? `<ol>${a.slice(0, 5).map(c => li(c, mode)).join("")}</ol>` : `<p class="duo-e">${e}</p>`}</div>`;
-    return `<section class="duo" aria-label="今日速览">${box("due", b.dueT, b.due, "due", `#/contests?when=${b.dueK === "today" ? "3" : b.dueK}`, "近 7 天没有截止")}${box("new", b.freshT, b.fresh, "new", `#/contests?new=${b.freshK}&sort=new`, "近 7 天没有新开征")}<a class="duo-share" href="#/brief">${I.doc}<span><b>生成今日分享卡片</b><small>竖版长图 / 3:4 / 横版，一键保存</small></span>${I.r}</a></section>`; })()}
+    <a class="pill-btn page-action" href="#/brief">${I.doc}生成今日日报</a></div>
+  <section class="duo" aria-label="今日速览">${box("due", b.dueT, b.due, "due", `#/contests?when=${b.dueK === "today" ? "3" : b.dueK}`, "近 7 天没有截止")}${box("new", b.freshT, b.fresh, "new", `#/contests?new=${b.freshK}&sort=new`, "近 7 天没有新开征")}</section>
   <section class="hero">
     <div class="lead">
-      <div class="lead-h"><h2><span class="ping" aria-hidden="true"><i></i><i></i></span>即将截止</h2>
+      <div class="lead-h"><h2><span class="ping" aria-hidden="true"><i></i><i></i></span>${hotTitle}</h2>
         ${hot[0] ? `<span class="lead-cd">距第 1 个截止 <span class="clock" id="clock" data-to="${hot[0].deadline}"></span></span>` : ""}</div>
       ${hot.length ? `<ol class="hot">${hot.map((c, i) => `<li><a data-open="${c.id}" tabindex="0" role="button">
         <span class="rk ${RK[i] || ""}">${i + 1}</span>
@@ -260,6 +281,7 @@ V.home = () => {
         <div class="tl">${tl}</div></div>
     </div>
   </section>
+  ${review.length ? `<a class="quality-strip" href="#/review"><span class="quality-ic">${I.alert}</span><span><b>${review.length} 条赛事需要继续核对</b><small>核验警示 ${reviewCount["核验警示"]} · 缺官网 ${reviewCount["缺官网"]} · 缺投递 ${reviewCount["缺投递"]} · 费用未核实 ${reviewCount["费用未核实"]}</small></span>${I.r}</a>` : ""}
   ${sel ? `<section class="sec"><div class="dayh"><b>${md(sel)}</b><span>周${WD[parseD(sel).getDay()]} · ${selList.length} 个截止</span><a class="more" href="#/home">收起${I.x}</a></div><div class="list">${selList.length ? selList.map(c => row(c)).join("") : empty(`${md(sel)} 没有截止的赛事`, "", "cal")}</div></section>` : ""}
   <section class="feed" aria-label="截止时间线">
     ${days.map(g => { const l = daysLeft(g.list[0]); return `<div class="dayh"><b>${l === 0 ? "今天" : l === 1 ? "明天" : md(g.k)}</b><span>${l > 1 ? "" : md(g.k) + " · "}周${WD[parseD(g.k).getDay()]} · <span class="num">${g.list.length}</span> 个截止</span><em class="${l <= 3 ? "u-red" : ""}">${l === 0 ? "今天截止" : `还有 ${l} 天`}</em></div><ol class="slots">${g.list.map(item).join("")}</ol>`; }).join("")}
@@ -326,9 +348,9 @@ V.contests = () => {
       <button class="btn pri f-done" data-act="ftoggle">查看 ${res.length} 个结果</button>
     </div>
   </div>
-  <div class="res-bar"><span>找到 <b class="num">${res.length}</b> 个 · ${(own(SORT, p.sort) ? SORT[p.sort] : SORT.dl)[0]}</span>
+  <div class="res-bar" aria-live="polite"><span>找到 <b class="num">${res.length}</b> 个 · ${(own(SORT, p.sort) ? SORT[p.sort] : SORT.dl)[0]}</span>
     <div class="active-f">${act.map(k => `<span class="af">${esc((own(LABEL, k) && own(LABEL[k], p[k]) && LABEL[k][p[k]]) || p[k])}<button data-f="${k}" data-v="${FD[k]}" aria-label="移除">${I.x}</button></span>`).join("")}${act.length || p.q ? `<button class="link-btn" data-act="reset">清空筛选</button>` : ""}</div></div>
-  ${res.length ? (view === "grid" ? `<div class="cards" id="rows">${res.map(card).join("")}</div>` : `<div class="list" id="rows">${res.map(c => row(c, p.q)).join("")}</div>`)
+  ${res.length ? (view === "grid" ? `<div class="cards" id="rows">${res.map(card).join("")}</div>` : `<div class="list"><div class="list-head" aria-hidden="true"><span>截止</span><span>赛事</span><span>奖励</span><span></span></div><div id="rows">${res.map(c => row(c, p.q)).join("")}</div></div>`)
     : `<div class="panel">${empty("没有符合条件的赛事", `<button class="link-btn" data-act="reset">清空筛选</button>`, "search")}</div>`}`;
 };
 V.contests.after = () => {
@@ -341,16 +363,65 @@ V.contests.after = () => {
 };
 let refocus = false, fOpen = false;
 
-/* ═════════ 页面：时间线（全景甘特 + 每日动态） ═════════ */
-// 全景：每个赛事一行，横条从「开征日」画到「截止日」，竖线是今天；按截止月份分组。
-// 动态：按天排的事件流——哪天上新、哪天截止、哪天改期，一眼看完。
-const TLD = { mode: "gantt", zoom: "60", grade: "", fee: "", new: "", q: "", past: "" };
-const ZOOM = { "30": ["30 天", 5, 30], "60": ["60 天", 7, 60], "180": ["半年", 14, 180], "all": ["全部", 21, 0] };
-const tlp = () => ({ ...TLD, ...R.params });
+/* ═════════ 页面：待核对队列 ═════════ */
+const REVIEW_DESC = {
+  "核验警示": "官网过期、跳转、档位冲突或页面无法读取，投递前需要人工复核。",
+  "档期待公布": "下一届档期尚未公布，或主办方只公布了开放月份。",
+  "缺官网": "当前没有可验证的主办方官网。",
+  "缺投递": "有官网但没有独立投递入口；可能需要邮箱、表单或后续公告。",
+  "缺截止": "仍在征集，但主办方尚未给出明确截止日。",
+  "费用未核实": "报名费未在公开正文确认，投递前需到报名页复核。"
+};
+function reviewText() {
+  const items = reviewItems();
+  return REVIEW_ORDER.map(k => {
+    const list = items.filter(x => x.reasons[0] === k);
+    return list.length ? `【${k}】${list.length} 条\n${list.map(x => `· ${x.c.name}｜${x.reasons.join("、")}`).join("\n")}` : "";
+  }).filter(Boolean).join("\n\n");
+}
+V.review = () => {
+  const items = reviewItems();
+  const counts = Object.fromEntries(REVIEW_ORDER.map(k => [k, items.filter(x => x.reasons.includes(k)).length]));
+  const groups = REVIEW_ORDER.map(k => ({ k, items: items.filter(x => x.reasons[0] === k) })).filter(g => g.items.length);
+  const reasonTag = r => `<span class="tag ${r === "核验警示" ? "warn" : r === "档期待公布" ? "state" : ""}">${esc(r)}</span>`;
+  const ext = (u, label, primary = false) => `<a class="btn ${primary ? "pri" : ""}" href="${esc(u)}" data-stop ${/^https?:/i.test(u) ? 'target="_blank" rel="noopener"' : ""}>${label}${I.ext}</a>`;
+  const item = x => {
+    const c = x.c, site = safeUrl(c.site), submit = safeUrl(c.submit);
+    return `<article class="rv" data-open="${c.id}" tabindex="0" aria-label="${esc(c.name)}">
+      ${daysBox(c)}
+      <div class="rv-main"><div class="rv-t">${gB(c)}<h3>${esc(c.name)}</h3></div>
+        <div class="rv-meta"><span>${esc(stateText(c))}</span><span>${esc(c.region || "地区未注明")}</span><span title="${esc(c.fee)}">${esc(cut(c.fee, 34))}</span></div>
+        <div class="rv-reasons">${x.reasons.map(reasonTag).join("")}</div></div>
+      <div class="rv-links">${site ? ext(site, "官网") : ""}${submit ? ext(submit, "投递", true) : ""}${!site && !submit ? '<span class="rv-none">暂无入口</span>' : ""}</div>
+    </article>`;
+  };
+  return `
+  <div class="page-h page-h-action"><div><div class="kicker">待核对</div><h1>${items.length} 条赛事需要继续核对</h1>
+    <p class="lede">这里只列当前数据里能够客观判断的问题。同一赛事可能同时命中多项，所以下方原因数量会大于唯一赛事数；「官方未公布奖金」等正常状态不会进入队列。</p></div>
+    <button class="pill-btn page-action" data-act="copyreview">${I.copy}复制名单</button></div>
+  <div class="review-kpis">
+    <div class="review-kpi total"><b class="num">${items.length}</b><span>唯一待核</span></div>
+    ${REVIEW_ORDER.map(k => `<div class="review-kpi"><b class="num">${counts[k]}</b><span>${k}</span></div>`).join("")}
+  </div>
+  ${groups.length ? groups.map(g => `<section class="sec">${secH(g.k, REVIEW_DESC[g.k], `<span class="tag">${g.items.length} 条</span>`)}<div class="review-list">${g.items.map(item).join("")}</div></section>`).join("")
+    : `<div class="panel">${empty("当前没有待核对赛事", "数据字段与核验标记均完整。", "check")}</div>`}`;
+};
+
+/* ═════════ 页面：时间线（截止流 / 月份分布 / 每日动态） ═════════ */
+// 默认不用横向甘特图：200 多条赛事挤在一条横向时间轴里既难扫读又要反复拖动。
+// 截止流按「月份 → 日期 → 赛事」纵向排列；月份分布只回答「哪个月最挤」；每日动态保留上新与改期。
+const TLD = { mode: "stream", range: "30", grade: "", fee: "", new: "", q: "", past: "", month: "" };
+const RANGE = { "30": ["30 天", 30], "60": ["60 天", 60], "90": ["90 天", 90], "180": ["半年", 180], "all": ["全部", 0] };
+const tlp = () => ({ ...TLD, ...Object.fromEntries(Object.entries(R.params).filter(([k]) => own(TLD, k))) });
+const tlClean = p => Object.fromEntries(Object.entries(p).filter(([k, v]) => own(TLD, k) && v !== "" && v != null && TLD[k] !== v));
+const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const monthLabel = k => { const [y, m] = String(k).split("-"); return `${+y} 年 ${+m} 月`; };
 function tlPool(p) {
   const q = (p.q || "").trim().toLowerCase();
   return C.filter(c => {
-    if (p.past ? c.status === "closed" && daysLeft(c) != null && daysLeft(c) < -30 : !isOpen(c)) return false;
+    const l = daysLeft(c);
+    if (p.past) { if (!isOpen(c) && !(c.status === "closed" && l != null && l >= -30)) return false; }
+    else if (!isOpen(c)) return false;
     if (p.grade && !p.grade.includes(c.grade)) return false;
     if (p.fee === "free" && !isFree(c)) return false;
     if (p.new) { const a = addedAgo(c); if (a == null || a < 0 || a > +p.new - 1) return false; }
@@ -358,59 +429,57 @@ function tlPool(p) {
     return true;
   });
 }
-const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-V.timeline = () => {
-  const p = tlp(), mode = p.mode === "feed" ? "feed" : "gantt";
-  const pool = tlPool(p);
-  const ch = (k, v, label, toggle) => { const on = (p[k] || "") === v && !(toggle && !v); return `<button class="chip ${on ? "on" : ""}" data-tl="${k}:${toggle && on ? "" : v}">${label}</button>`; };
-  const head = `
-  <div class="page-h"><div class="kicker">时间线</div><h1>${mode === "gantt" ? `${pool.length} 个赛事的征集期一览` : "每天发生了什么：上新、截止、改期"}</h1>
-    <p class="lede">${mode === "gantt" ? "每一行是一个赛事：横条从开征那天画到截止那天，红色竖线是今天。越靠左越急，点任意一行看详情。" : "以今天为中心，往前看最近的上新和改期，往后看即将到来的截止。"}</p></div>
-  <div class="tl-bar-top">
-    <div class="seg" role="group" aria-label="时间线视图">${[["gantt", "全景"], ["feed", "每日动态"]].map(([k, n]) => `<button class="${mode === k ? "on" : ""}" data-tl="mode:${k}">${n}</button>`).join("")}</div>
-    ${mode === "gantt" ? `<div class="seg" role="group" aria-label="时间范围">${Object.entries(ZOOM).map(([k, [n]]) => `<button class="${(own(ZOOM, p.zoom) ? p.zoom : "60") === k ? "on" : ""}" data-tl="zoom:${k}">${n}</button>`).join("")}</div>` : ""}
-    <label class="field tl-q ${p.q ? "has" : ""}">${I.search}<input id="tlq" value="${esc(p.q)}" placeholder="在时间线里找赛事" aria-label="搜索"></label>
-  </div>
-  <div class="chips tl-chips">${ch("grade", "", "全部分级")}${ch("grade", "SA", "S + A")}${ch("grade", "SAB", "B 级以上")}<span class="sep"></span>${ch("fee", "free", "免费报名", true)}${ch("new", "7", "近 7 天上新", true)}${mode === "gantt" ? ch("past", "1", "含已截止", true) : ""}</div>`;
-  return head + (mode === "gantt" ? tlGantt(p, pool) : tlFeed(p, pool));
-};
-function tlGantt(p, pool) {
-  const z = own(ZOOM, p.zoom) ? p.zoom : "60";
-  const dated = pool.filter(c => c.deadline).sort(byDl), tba = pool.filter(c => !c.deadline).sort((a, b) => G[a.grade] - G[b.grade]);
-  let start = addD(T0, -ZOOM[z][1]);
-  if (p.past) { const mn = dated.reduce((m, c) => Math.min(m, +parseD(c.deadline)), +start); if (mn < +start) start = addD(new Date(mn), -5); }
-  const maxDl = dated.reduce((m, c) => Math.max(m, parseD(c.deadline)), +addD(T0, 30));
-  const end = z === "all" ? addD(new Date(Math.min(maxDl, +addD(T0, 420))), 7) : addD(T0, ZOOM[z][2]);
-  const span = end - start, pct = d => Math.max(0, Math.min(100, (d - start) / span * 100));
-  const since = parseD(RAW.trackedSince);
-  // 刻度：30 天按周、其余按月
-  const ticks = [];
-  if (z === "30" || z === "60") { for (let d = addD(start, (8 - start.getDay()) % 7); d <= end; d = addD(d, 7)) ticks.push([d, d.getDate() <= 7 ? `${d.getMonth() + 1}月${d.getDate()}日` : `${d.getMonth() + 1}/${d.getDate()}`]); }
-  else { for (let d = new Date(start.getFullYear(), start.getMonth() + 1, 1); d <= end; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) ticks.push([d, d.getMonth() === 0 ? `${d.getFullYear()}年1月` : `${d.getMonth() + 1}月`]); }
-  const tp0 = pct(T0), near = z === "all" ? 4 : 3;
-  const tickH = ticks.map(([d, t]) => `<span class="tk ${Math.abs(pct(d) - tp0) < near ? "dim" : ""}" style="left:${pct(d)}%">${t}</span>`).join("");
-  const grid = ticks.map(([d]) => `<i style="left:${pct(d)}%"></i>`).join("");
-  const tp = pct(T0);
-  const row = c => {
-    const dl = parseD(c.deadline), ad = parseD(c.added), l = daysLeft(c);
-    const s0 = ad || since || start, from = Math.max(+s0, +start), to = Math.min(+dl, +end);
-    const left = pct(from), w = Math.max(.6, pct(to) - left), cut = +dl > +end, pre = !ad;
-    const chg = (c.changes || []).filter(x => parseD(x.date) >= start).map(x => `<b class="tl-chg" style="left:${pct(parseD(x.date))}%" title="${md(x.date)} 截止日调整：${x.from ? md(x.from) : "待公布"} → ${x.to ? md(x.to) : "待公布"}"></b>`).join("");
-    return `<div class="tl-r ${l != null && l < 0 ? "past" : ""}" data-open="${c.id}" tabindex="0" role="button" aria-label="${esc(c.name)}，${l == null ? "截止待公布" : l < 0 ? "已截止" : md(c.deadline) + "截止"}">
-      <div class="tl-n">${gB(c)}<span class="t">${esc(c.name)}</span>${isNew(c) ? '<span class="tag new">上新</span>' : ""}</div>
-      <div class="tl-tr"><span class="tl-b b-${c.grade} ${pre ? "pre" : ""} ${cut ? "cut" : ""} ${urg(l)}" style="left:${left}%;width:${w}%"></span>${ad && +ad >= +start ? `<b class="tl-add" style="left:${pct(ad)}%" title="${md(c.added)}开征"></b>` : ""}${chg}
-        <span class="tl-lab ${pct(to) > 78 ? "in" : ""}" style="${pct(to) > 78 ? `right:${100 - pct(to)}%` : `left:${pct(to)}%`}">${cut ? "→ " : ""}${l == null ? "" : l < 0 ? md(c.deadline) : l === 0 ? "今天截止" : `${md(c.deadline)} · 剩 ${l} 天`}</span></div></div>`;
-  };
-  const groups = []; dated.forEach(c => { const k = c.deadline.slice(0, 7); const g = groups[groups.length - 1]; if (g && g.k === k) g.list.push(c); else groups.push({ k, list: [c] }); });
-  const rows = groups.map(g => { const [y, m] = g.k.split("-"); return `<div class="tl-mh"><b>${+y !== T0.getFullYear() ? y + " 年 " : ""}${+m} 月截止</b><span>${g.list.length} 个</span></div>${g.list.map(row).join("")}`; }).join("");
-  return `
-  <div class="tl-legend" aria-label="图例"><span><i class="lg-bar"></i>征集中（开征 → 截止）</span><span><i class="lg-pre"></i>开征前已开始</span><span><i class="lg-add"></i>开征日</span><span><i class="lg-chg"></i>截止日调整</span><span><i class="lg-today"></i>今天</span><span class="lg-g">${["S", "A", "B", "C"].map(g => `<i class="b-${g}"></i>${g}`).join("")}</span></div>
-  <div class="tl-wrap" id="tlwrap"><div class="tl-g" style="--tp:${tp}%">
-    <div class="tl-axis"><div class="tl-n">赛事 · 按截止日</div><div class="tl-tr">${tickH}<span class="tk today" style="left:${tp}%">今天</span></div></div>
-    <div class="tl-grid" aria-hidden="true">${grid}</div><div class="tl-now" aria-hidden="true"></div>
-    ${rows || `<div class="tl-empty">${empty("没有符合条件的赛事", `<button class="link-btn" data-tl="reset:1">清空条件</button>`, "search")}</div>`}
-  </div></div>
-  ${tba.length ? `<section class="sec tl-tba">${secH(`截止待公布 · ${tba.length} 个`, "长期征集或主办方还没公布截止日，不在时间轴上")}<div class="tba-grid">${tba.map(c => `<a class="tba" data-open="${c.id}" tabindex="0">${gB(c)}<span>${esc(c.name)}</span>${isNew(c) ? '<span class="tag new">上新</span>' : ""}</a>`).join("")}</div></section>` : ""}`;
+function tlStreamItems(p, pool) {
+  const range = own(RANGE, p.range) ? p.range : "30";
+  const start = p.past ? addD(T0, -30) : T0;
+  const end = range === "all" ? null : addD(T0, RANGE[range][1]);
+  return pool.filter(c => {
+    if (!c.deadline) return false;
+    if (p.month) return c.deadline.startsWith(p.month);
+    const d = parseD(c.deadline);
+    return d && +d >= +start && (!end || +d <= +end);
+  }).sort((a, b) => String(a.deadline).localeCompare(String(b.deadline)) || G[a.grade] - G[b.grade] || a.name.localeCompare(b.name, "zh"));
+}
+function tlCard(c) {
+  const l = daysLeft(c);
+  return `<article class="tls-card ${l != null && l < 0 ? "past" : ""}" data-open="${c.id}" tabindex="0" aria-label="${esc(c.name)}">
+    <div class="tls-card-h">${gB(c)}<h3>${esc(c.name)}</h3>${favBtn(c)}</div>
+    <div class="tls-card-m"><span title="${esc(c.region || "地区未注明")}">${I.pin}${esc(c.region || "地区未注明")}</span><span title="${esc(c.fee)}">${I.ticket}${esc(cut(c.fee, 34))}</span></div>
+    <div class="tls-card-f">${l != null && l < 0 ? '<span class="tag">已截止</span>' : ""}${tags(c, 3)}<span class="tls-prize" title="${esc(c.prize)}">${cashCNY(c) > 1 ? `<b>${cnyLabel(c)}</b>` : ""}${esc(cut(c.prize, 46))}</span></div>
+  </article>`;
+}
+function tlStream(p, pool) {
+  const items = tlStreamItems(p, pool);
+  if (!items.length) return `<div class="panel">${empty("这个时间范围内没有截止赛事", `<button class="link-btn" data-tl="reset:1">清空条件</button>`, "cal")}</div>`;
+  const months = [];
+  items.forEach(c => { const k = c.deadline.slice(0, 7); let g = months[months.length - 1]; if (!g || g.k !== k) { g = { k, days: [] }; months.push(g); } let d = g.days[g.days.length - 1]; if (!d || d.k !== c.deadline) { d = { k: c.deadline, list: [] }; g.days.push(d); } d.list.push(c); });
+  const jump = months.length > 1 ? `<nav class="tls-jump" aria-label="月份跳转">${months.map(g => `<button data-tljump="tl-m-${g.k}"><span>${monthLabel(g.k)}</span><b class="num">${g.days.reduce((n, d) => n + d.list.length, 0)}</b></button>`).join("")}</nav>` : "";
+  const body = months.map(g => `<section class="tls-month" id="tl-m-${g.k}">
+    <header class="tls-month-h"><h2>${monthLabel(g.k)}</h2><span><b class="num">${g.days.reduce((n, d) => n + d.list.length, 0)}</b> 个截止</span></header>
+    ${g.days.map(d => { const x = parseD(d.k), l = daysLeft(d.list[0]), first = d.list.slice(0, 4), rest = d.list.slice(4);
+      const rel = l < 0 ? "已截止" : l === 0 ? "今天截止" : `${l} 天后`;
+      return `<section class="tls-day ${l <= 3 ? "urgent" : ""}" id="tl-d-${d.k}">
+        <div class="tls-date"><b class="num">${x.getDate()}</b><span>${x.getMonth() + 1} 月 · 周${WD[x.getDay()]}</span><em class="${urg(l)}">${rel}</em></div>
+        <div class="tls-events">${first.map(tlCard).join("")}${rest.length ? `<details class="tls-more"><summary>还有 ${rest.length} 个同日截止</summary><div class="tls-more-grid">${rest.map(tlCard).join("")}</div></details>` : ""}</div>
+      </section>`; }).join("")}
+  </section>`).join("");
+  return jump + `<div class="tls-stream">${body}</div>`;
+}
+function tlMonths(p, pool) {
+  const items = pool.filter(c => c.deadline).sort((a, b) => String(a.deadline).localeCompare(String(b.deadline)) || G[a.grade] - G[b.grade]);
+  if (!items.length) return `<div class="panel">${empty("没有已公布截止日的赛事", `<button class="link-btn" data-tl="reset:1">清空条件</button>`, "cal")}</div>`;
+  const groups = [];
+  items.forEach(c => { const k = c.deadline.slice(0, 7); let g = groups[groups.length - 1]; if (!g || g.k !== k) { g = { k, list: [] }; groups.push(g); } g.list.push(c); });
+  const bucket = d => Math.min(4, Math.floor((d.getDate() - 1) / 7));
+  const weekMax = Math.max(1, ...groups.map(g => Math.max(0, ...Array.from({ length: 5 }, (_, i) => g.list.filter(c => bucket(parseD(c.deadline)) === i).length))));
+  const href = k => { const q = new URLSearchParams(tlClean({ ...p, mode: "stream", month: k, range: "30" })).toString(); return `#/timeline${q ? "?" + q : ""}`; };
+  return `<div class="tls-months">${groups.map(g => { const gc = ["S", "A", "B", "C"].map(x => g.list.filter(c => c.grade === x).length), weeks = Array.from({ length: 5 }, (_, i) => g.list.filter(c => bucket(parseD(c.deadline)) === i).length);
+    return `<article class="tls-month-card"><header><div><span>${monthLabel(g.k)}</span><h3>${g.list.length} 个截止</h3></div><a href="${href(g.k)}">查看${I.r}</a></header>
+      <div class="tls-gradebar" aria-label="分级构成">${["S", "A", "B", "C"].map((x, i) => gc[i] ? `<i class="b-${x}" style="flex:${gc[i]}" title="${x} 级 ${gc[i]} 个"></i>` : "").join("")}</div>
+      <div class="tls-grade-legend">${["S", "A", "B", "C"].map((x, i) => `<span><i class="b-${x}"></i>${x} <b class="num">${gc[i]}</b></span>`).join("")}</div>
+      <div class="tls-weeks" aria-label="按周分布">${weeks.map((n, i) => `<div><span>${i === 4 ? "29+" : `${i * 7 + 1}–${i * 7 + 7}`}</span><i><b style="height:${n / weekMax * 100}%"></b></i><em class="num">${n}</em></div>`).join("")}</div>
+      <ol class="tls-top">${g.list.slice(0, 3).map(c => `<li data-open="${c.id}" tabindex="0">${gB(c)}<span>${esc(c.name)}</span><em>${md(c.deadline)}</em></li>`).join("")}</ol>
+    </article>`; }).join("")}</div>`;
 }
 function tlFeed(p, pool) {
   const from = addD(T0, -7), to = addD(T0, 30), ev = {};
@@ -436,6 +505,27 @@ function tlFeed(p, pool) {
         <div class="fd-c">${cnt("due") ? `<em class="due">截止 ${cnt("due")}</em>` : ""}${cnt("new") ? `<em class="new">上新 ${cnt("new")}</em>` : ""}${cnt("chg") ? `<em class="chg">改期 ${cnt("chg")}</em>` : ""}</div></div>
       <div class="fd-l">${a.length ? a.map(it).join("") : `<p class="fd-none">${off === 0 ? "今天没有截止、上新或改期" : "没有变化"}</p>`}</div></section>`; }).join("")}</div>`;
 }
+V.timeline = () => {
+  const p = tlp(), mode = ["stream", "months", "feed"].includes(p.mode) ? p.mode : "stream";
+  const pool = tlPool(p), range = own(RANGE, p.range) ? p.range : "30";
+  const streamItems = mode === "stream" ? tlStreamItems(p, pool) : [];
+  const dated = pool.filter(c => c.deadline).length;
+  const ch = (k, v, label, toggle) => { const on = (p[k] || "") === v && !(toggle && !v); return `<button class="chip ${on ? "on" : ""}" data-tl="${k}:${toggle && on ? "" : v}">${label}</button>`; };
+  const title = mode === "stream" ? (p.month ? `${monthLabel(p.month)} · ${streamItems.length} 个赛事截止` : range === "all" ? `${streamItems.length} 个赛事已公布截止日` : `${streamItems.length} 个赛事将在未来 ${RANGE[range][0]} 截止`)
+    : mode === "months" ? "截止集中在哪些月份" : "每天发生了什么：上新、截止、改期";
+  const lede = mode === "stream" ? "按月份和日期从上到下排列：左侧是日期，右侧是当天截止的赛事。不用横向拖动，点任意赛事看详情。"
+    : mode === "months" ? "先看每个月的截止数量、分级结构和周内分布，再点进某个月查看具体赛事。"
+      : "以今天为中心，往前看最近的上新和改期，往后看即将到来的截止。";
+  const head = `
+  <div class="page-h"><div class="kicker">时间线</div><h1>${title}</h1><p class="lede">${lede}</p></div>
+  <div class="tl-bar-top">
+    <div class="seg" role="group" aria-label="时间线视图">${[["stream", "截止流"], ["months", "月份分布"], ["feed", "每日动态"]].map(([k, n]) => `<button class="${mode === k ? "on" : ""}" data-tl="mode:${k}">${n}</button>`).join("")}</div>
+    ${mode === "stream" ? `<div class="seg" role="group" aria-label="时间范围">${Object.entries(RANGE).map(([k, [n]]) => `<button class="${range === k ? "on" : ""}" data-tl="range:${k}">${n}</button>`).join("")}</div>` : ""}
+    <label class="field tl-q ${p.q ? "has" : ""}">${I.search}<input id="tlq" value="${esc(p.q)}" placeholder="在时间线里找赛事" aria-label="搜索"></label>
+  </div>
+  <div class="chips tl-chips">${ch("grade", "", "全部分级")}${ch("grade", "SA", "S + A")}${ch("grade", "SAB", "B 级以上")}<span class="sep"></span>${ch("fee", "free", "免费报名", true)}${ch("new", "7", "近 7 天上新", true)}${mode === "stream" ? ch("past", "1", "含近 30 天已截止", true) : ""}${mode === "months" ? `<span class="tl-count">共 ${dated} 个已公布截止日</span>` : ""}</div>`;
+  return head + (mode === "stream" ? tlStream(p, pool) : mode === "months" ? tlMonths(p, pool) : tlFeed(p, pool));
+};
 V.timeline.after = () => {
   const q = $("#tlq");
   if (q) { const push = debounce(() => { const pos = q.selectionStart; tlRefocus = pos; go("timeline", tlClean({ ...tlp(), q: q.value }), true); }, 250);
@@ -445,7 +535,6 @@ V.timeline.after = () => {
   const t = $("#fd-today"); if (t && tlScroll) { tlScroll = false; setTimeout(() => { const r = t.getBoundingClientRect(); if (r.top > innerHeight * .6) scrollTo({ top: scrollY + r.top - 140 }); }, 30); }
 };
 let tlRefocus = false, tlScroll = true;
-const tlClean = p => Object.fromEntries(Object.entries(p).filter(([k, v]) => v !== "" && v != null && TLD[k] !== v));
 
 /* ═════════ 页面：截止日历 ═════════ */
 let calM = null;
@@ -507,6 +596,7 @@ V.insights = () => {
   let acc = 0; const R0 = 52, CC = 2 * Math.PI * R0;
   const donut = `<svg viewBox="0 0 132 132" class="donut">${gc.map(([g, n]) => { const s = `<circle cx="66" cy="66" r="${R0}" fill="none" stroke="${col[g]}" stroke-width="16" stroke-dasharray="${n / tot * CC} ${CC}" stroke-dashoffset="${-acc / tot * CC}" transform="rotate(-90 66 66)"/>`; acc += n; return s; }).join("")}<text x="66" y="63" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">${L.length}</text><text x="66" y="84" text-anchor="middle" font-size="11" fill="currentColor" opacity=".55">未截止</text></svg>`;
   const split = (a, b, na, nb, ca, cb) => { const t = a + b || 1; return `<div class="split"><div class="sp-bar"><i style="flex:${a || .0001};background:${ca}"></i><i style="flex:${b || .0001};background:${cb}"></i></div><div class="sp-l"><span><i style="background:${ca}"></i>${na} <b class="num">${a}</b> · ${Math.round(a / t * 100)}%</span><span><i style="background:${cb}"></i>${nb} <b class="num">${b}</b></span></div></div>`; };
+  const split3 = (parts) => { const t = parts.reduce((n, p) => n + p[0], 0) || 1; return `<div class="split"><div class="sp-bar">${parts.map(([n, , c]) => `<i style="flex:${n || .0001};background:${c}"></i>`).join("")}</div><div class="sp-l sp-l3">${parts.map(([n, name, c]) => `<span><i style="background:${c}"></i>${name} <b class="num">${n}</b></span>`).join("")}</div></div>`; };
   const free = L.filter(isFree).length, cash = L.filter(hasCash).length, topic = L.filter(c => c.topic === "命题").length, cn = L.filter(isCN).length;
   const forms = FORMS.map(([nm]) => [nm, L.filter(c => formsOf(c).includes(nm)).length]).sort((a, b) => b[1] - a[1]); const fmx = Math.max(1, ...forms.map(x => x[1]));
   const top = L.filter(c => cashCNY(c) > 1).sort((a, b) => cashCNY(b) - cashCNY(a)).slice(0, 8); const tmx = cashCNY(top[0] || { prize: "" }) || 1;
@@ -516,8 +606,8 @@ V.insights = () => {
   <div class="ins-grid">
     <div class="ins w2"><h3>未来 8 个月截止分布 <div class="legend">${["S", "A", "B", "C"].map(g => `<span><i style="background:var(--g${g})"></i>${g}</span>`).join("")}</div></h3><div class="vbars">${bars}</div></div>
     <div class="ins"><h3>分级构成</h3><div class="donut-w">${donut}<ul class="dl-leg">${gc.map(([g, n]) => `<li><i style="background:var(--g${g})"></i>${g} 级 · ${GN[g]}<b class="num">${n}</b></li>`).join("")}</ul></div></div>
-    <div class="ins"><h3>门槛结构</h3>${split(free, L.length - free, "免费", "收费 / 未核实", "var(--accent)", "var(--bg-muted)")}${split(cash, L.length - cash, "有现金奖", "荣誉 / 资源", "var(--gA)", "var(--bg-muted)")}${split(L.length - topic, topic, "自由投稿", "命题", "var(--gB)", "var(--amber)")}${split(cn, L.length - cn, "国内", "海外 / 线上", "var(--accent)", "var(--gC)")}</div>
-    <div class="ins"><h3>作品形态 <span>点击查看对应赛事</span></h3><div class="hbars">${forms.map(([nm, v]) => `<a href="#/contests?form=${encodeURIComponent(nm)}"><span>${nm}</span><span class="bwrap"><i style="width:${v / fmx * 100}%"></i></span><b>${v}</b></a>`).join("")}</div></div>
+    <div class="ins"><h3>门槛结构</h3>${split3([[free, "免费", "var(--accent)"], [fees, "收费", "var(--ink-3)"], [Math.max(0, L.length - free - fees), "未核实", "var(--gC)"]])}${split(cash, L.length - cash, "有现金奖", "荣誉 / 资源", "var(--gA)", "var(--bg-muted)")}${split(L.length - topic, topic, "自由投稿", "命题", "var(--gB)", "var(--amber)")}${split(cn, L.length - cn, "国内", "海外 / 线上", "var(--accent)", "var(--gC)")}</div>
+    <div class="ins"><h3>作品形态 <span>一项赛事可属多种形态</span></h3><div class="hbars">${forms.map(([nm, v]) => `<a href="#/contests?form=${encodeURIComponent(nm)}"><span>${nm}</span><span class="bwrap"><i style="width:${v / fmx * 100}%"></i></span><b>${v}</b></a>`).join("")}</div></div>
     <div class="ins"><h3>报名成本</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${[["免费", free, "var(--accent)"], ["收费", fees, "var(--ink-3)"], ["未核实 / 未公布", L.length - free - fees, "var(--ink-3)"], ["写明现金奖", cash, "var(--hot)"]].map(([nm, v, c]) => `<div style="border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2)"><b class="num" style="font-size:24px;letter-spacing:-.03em;color:${c}">${v}</b><div style="font-size:12px;color:var(--ink-3)">${nm}</div></div>`).join("")}</div></div>
     <div class="ins w2"><h3>奖金规模排行 <span>按原文折合人民币（含总奖池口径），仅供比较</span></h3><div class="hbars prize">${top.map(c => `<a data-open="${c.id}">${gB(c)}<span>${esc(c.name)}</span><span class="bwrap"><i style="width:${cashCNY(c) / tmx * 100}%"></i></span><b>${cnyLabel(c).replace("≈ ", "")}</b></a>`).join("")}</div></div>
   </div>`;
@@ -583,7 +673,7 @@ V.brief = () => {
   <div class="brief">
     <div class="page-h"><div class="kicker">今日简报</div><h1>每日赛事日报 · 一键生成分享卡片</h1><p class="lede">这里汇总${b.dueT}与${b.freshT}：生成图片直接发朋友圈、群聊或公众号；也能复制成文字。</p></div>
     <section class="share">
-      <div class="share-pv"><img id="cardImg" alt="分享卡片预览" class="${size}" style="display:none"><div class="share-ld" id="cardLd">选好尺寸与配色后，点下方「生成图片」。<br><small>不点就不生成，避免每次进页面都跑一遍 Canvas。</small></div></div>
+      <div class="share-pv"><img id="cardImg" alt="分享卡片预览" class="${size}" style="display:none"><div class="share-ld" id="cardLd"><div class="share-empty"><span class="share-empty-ic">${I.doc}</span><b>预览图尚未生成</b><span>选择右侧尺寸与配色后生成；不会每次进入页面都自动跑 Canvas。</span><button class="btn pri" data-act="cardgen">${I.edit}生成预览</button></div></div></div>
       <div class="share-op">
         <div class="op-g"><label>尺寸</label><div class="seg">${Object.entries(CARD_SIZES).map(([k, v]) => seg("size", k, size, v.n)).join("")}</div><small>${CARD_SIZES[size].tip}</small></div>
         <div class="op-g"><label>配色</label><div class="seg">${seg("theme", "light", theme, "浅色")}${seg("theme", "dark", theme, "深色")}</div></div>
@@ -844,7 +934,7 @@ V.about = () => {
   <div class="weights"><div style="flex:35;background:var(--ink)">认可度<br>35%</div><div style="flex:30;background:var(--ink-2)">可信度<br>30%</div><div style="flex:20;background:var(--accent)">资源回报<br>20%</div><div style="flex:15;background:var(--gB)">成本<br>15%</div></div>
   <div class="grade-list">${["S", "A", "B", "C"].map(g => `<div class="gcard"><div class="gh"><span class="g g-${g}">${g}</span><b>${GN[g]}</b><span class="cnt num">${gc[g]}</span></div><p>${GD[g]}</p></div>`).join("")}</div>
   <h2>核实状态</h2>
-  <div class="steps">${[["ok", "check", "官网已核实", "官网原文里找到了与本站一致的截止日。"], ["fixed", "edit", "已按官网更正", "与官网不一致的字段已按官网改正。"], ["warn", "alert", "需要你再确认", "官网页面过期、跳转或查不到本届截止日，投递前请自行核对。"], ["none", "info", "未自动核实", "页面需要登录或无法自动读取，以官网为准。"]].map(([k, ic, t, d]) => `<div class="vcard"><span class="cnt num" style="color:${k === "ok" ? "var(--ok)" : k === "fixed" ? "var(--accent-ink)" : k === "warn" ? "var(--amber)" : "var(--ink-4)"}">${vc[k]}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div>
+  <div class="steps">${[["ok", "check", "官网已核实", "官网原文里找到了与本站一致的截止日。"], ["fixed", "edit", "已按官网更正", "与官网不一致的字段已按官网改正。"], ["warn", "alert", "需要你再确认", "官网页面过期、跳转或查不到本届截止日，投递前请自行核对。"], ["none", "info", "未写入核验标记", "站点没有写入自动核验结论；不代表从未人工核对，投递前仍以官网为准。"]].map(([k, ic, t, d]) => `<div class="vcard"><span class="cnt num" style="color:${k === "ok" ? "var(--ok)" : k === "fixed" ? "var(--accent-ink)" : k === "warn" ? "var(--amber)" : "var(--ink-4)"}">${vc[k]}</span><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div>
   <h2>收录红线</h2>
   <ul><li>只收 AI 视频 / 影像类，不收纯 AI 音乐类竞赛。</li><li>官网只认主办方官方站；投递链接优先官方入口。</li><li>只收有明确征集窗口的赛事；长期活动标为「截止待公布」。</li><li>报名费没核实就写「未核实」，官方没公布就写「官方未公布」，不臆测。</li></ul>
   <h2>快捷键</h2>
@@ -856,8 +946,9 @@ V.about = () => {
 let listCtx = [];
 function chrome() {
   const L = live(); const w3 = L.filter(c => { const l = daysLeft(c); return l != null && l <= 3; }).length;
-  const cnt = { home: w3 ? `<em>${w3}</em>` : "", contests: `<em>${L.length}</em>` };
-  const grp = { home: "赛事", timeline: "", calendar: "", insights: "", brief: "", festivals: "资料", about: "" };
+  const rv = reviewItems().length;
+  const cnt = { home: w3 ? `<em>${w3}</em>` : "", contests: `<em>${L.length}</em>`, review: rv ? `<em class="warn">${rv}</em>` : "" };
+  const grp = { home: "", contests: "赛事", review: "", timeline: "", calendar: "", insights: "", brief: "", festivals: "资料", about: "" };
   $("#tabs").innerHTML = ROUTES.map(r => `${grp[r.k] && r.k !== "home" ? `<div class="nav-g">${grp[r.k]}</div>` : ""}<a href="#/${r.k}" class="${R.page === r.k ? "on" : ""} ${r.k === "home" && w3 ? "hot" : ""}" ${R.page === r.k ? 'aria-current="page"' : ""}>${I[r.i]}<span>${r.n}</span>${cnt[r.k] || ""}</a>`).join("");
   { const hid = C.length - L.length;
     $("#snap").innerHTML = `数据更新于 ${esc(RAW.snapshot)} · 共 ${C.length} 个赛事` + (hid > 0 ? `<br><span class="snap-hint">默认收起 ${hid} 个已截止／本届结束（<a href="#/contests?when=all">查看全部</a>）</span>` : ""); }
@@ -926,23 +1017,23 @@ function linkChip(name, u, ic) {
   const host = /feishu|larksuite/.test(host0) ? "官方报名文档（飞书）" : /filmfreeway/.test(host0) ? "FilmFreeway 官方投递页" : /festhome/.test(host0) ? "Festhome 官方投递页" : /mp\.weixin/.test(host0) ? "官方公众号公告" : /toujiang|aitop100/.test(host0) ? "指定代投平台" : host0;
   return `<a class="lchip" href="${esc(u)}" ${mail ? "" : 'target="_blank" rel="noopener"'}><span class="lic">${mail ? I.mail : I[ic]}</span><span class="lt"><small>${name}</small><b>${esc(host)}</b></span>${I.ext}</a>`;
 }
-const VMAP = { ok: ["check", "官网已核实"], fixed: ["edit", "已按官网更正"], warn: ["alert", "需要你再确认"], none: ["info", "未自动核实"] };
+const VMAP = { ok: ["check", "官网已核实"], fixed: ["edit", "已按官网更正"], warn: ["alert", "需要你再确认"], none: ["info", "未写入核验标记"] };
 function fillDrawer(id) {
   const c = byId.get(id); const l = daysLeft(c), idx = listCtx.indexOf(id), ms = milestones(c), cny = cashCNY(c);
   const [vic, vt] = VMAP[c.verified];
-  const sub = safeUrl(c.submit), website = safeUrl(c.site), siteOnly = !!sub && !!website && sub === website, mail = /^mailto:/.test(sub || "");
+  const rawSub = safeUrl(c.submit), website = safeUrl(c.site), sub = rawSub || website, siteOnly = !!website && (!rawSub || rawSub === website), mail = /^mailto:/.test(rawSub || "");
   $("#drawer").innerHTML = `
   <div class="dr-head">
     <div class="dr-bar">${gB(c)}<span style="font-size:12.5px;color:var(--ink-3);font-weight:550">${GN[c.grade]} · ${stateText(c)}</span>${isFav(id) ? '<span class="tag new">已收藏</span>' : ""}<span class="sp"></span>
       ${idx >= 0 ? `<div class="dr-nav"><button data-nav="-1" ${idx <= 0 ? "disabled" : ""} aria-label="上一个">${I.up}</button><span class="num">${idx + 1} / ${listCtx.length}</span><button data-nav="1" ${idx >= listCtx.length - 1 ? "disabled" : ""} aria-label="下一个">${I.down}</button></div>` : ""}
       <button class="icon-btn" data-act="closeDrawer" aria-label="关闭">${I.x}</button></div>
-    <h2>${esc(c.name)}</h2>
+    <h2 id="dr-title">${esc(c.name)}</h2>
     <div class="dr-org">${c.organizer ? `<span>${esc(c.organizer)}</span>` : ""}${c.region ? `<span>${esc(c.region)}</span>` : ""}</div>
     <div class="dr-cd"><div class="big ${urg(l)}">${l == null ? "<b style='font-size:24px'>截止待公布</b>" : l < 0 ? "<b style='font-size:24px'>已截止</b>" : l === 0 ? "<b>今天</b><small>截止</small>" : `<b class="num">${l}</b><small>天后截止</small>`}</div>
       <div class="meta">截止 <b>${full(c.deadline)}</b><br>${esc(c.category || "类别未注明")} · ${esc(c.topic || "命题情况未注明")}</div></div>
   </div>
   <div class="dr-body">
-    <div class="vbox ${c.verified}"><span class="vi">${I[vic]}</span><div><b>${vt}</b><span>${esc(c.verifyNote || "需要登录或无法自动读取的页面，请以主办方官网为准。")}</span></div></div>
+    <div class="vbox ${c.verified}"><span class="vi">${I[vic]}</span><div><b>${vt}</b><span>${esc(c.verifyNote || "该条未写入自动核验结论；仍可能已完成人工核对，投递前请以主办方官网为准。")}</span></div></div>
     <dl class="facts">
       <div class="fact wide prize"><dt>${I.trophy}最高奖励${cny > 1 ? `<span class="cny">${cnyLabel(c)}</span>` : ""}</dt><dd>${esc(c.prize)}</dd></div>
       <div class="fact"><dt>${I.ticket}报名费</dt><dd>${esc(c.fee)}</dd></div>
@@ -950,7 +1041,7 @@ function fillDrawer(id) {
       <div class="fact"><dt>${I.film}类别</dt><dd>${esc(c.category || "未注明")}</dd></div>
       <div class="fact"><dt>${I.pin}地区</dt><dd>${esc(c.region || "未注明")}</dd></div>
     </dl>
-    ${safeUrl(c.site) || sub ? `<div class="links">${linkChip("官网", c.site, "globe")}${sub && sub !== safeUrl(c.site) ? linkChip(mail ? "邮箱投稿" : "投递入口", sub, "ext") : ""}</div>` : `<div class="vbox warn"><span class="vi">${I.alert}</span><div><b>暂无官方链接</b><span>主办方暂未公布官网或投递入口，请关注后续公告。</span></div></div>`}
+    ${website || rawSub ? `<div class="links">${linkChip("官网", c.site, "globe")}${rawSub && rawSub !== website ? linkChip(mail ? "邮箱投稿" : "投递入口", rawSub, "ext") : ""}</div>` : `<div class="vbox warn"><span class="vi">${I.alert}</span><div><b>暂无官方链接</b><span>主办方暂未公布官网或投递入口，请关注后续公告。</span></div></div>`}
     ${c.added || (c.changes || []).length ? `<div class="dr-rec">${c.added ? `<span>${I.plus}${md(c.added)}开征${addedAgo(c) <= 2 ? '<em class="tag new">上新</em>' : ""}</span>` : ""}${(c.changes || []).map(x => `<span>${I.edit}${md(x.date)}截止日调整：${chgLabel(x, c.changeLabel)}</span>`).join("")}</div>${c.changeReason ? `<p class="dr-why">${chgScope(c) ? `调整范围：<b>${esc(chgScope(c))}</b>｜` : ""}${esc(chgRest(c) || c.changeReason)}</p>` : ""}` : ""}
     ${ms.length > 1 ? `<div class="dr-h">时间节点</div><ul class="tl-list">${(() => { const nx = ms.findIndex(x => x.d >= T0); return ms.map((x, i) => `<li class="${x.d < T0 ? "done" : i === nx ? "next" : ""}"><i></i><b>${ymd(x.d)}</b><span>${esc(x.label)}</span></li>`).join(""); })()}</ul>` : ""}
     ${c.desc ? `<div class="dr-h">赛事说明</div><div class="prose">${rich(c.desc)}</div>` : ""}
@@ -970,7 +1061,7 @@ function closeSearch() { $("#search").classList.remove("on"); }
 function sRender() {
   const q = $("#sq").value.trim().toLowerCase();
   const pages = ROUTES.filter(r => !q || r.n.includes(q)).map(r => ({ t: "page", ...r }));
-  const acts = [["打开时间线全景", () => go("timeline")], ["今天的上新与截止", () => go("timeline", { mode: "feed" })], ["只看 7 天内截止", () => go("contests", { when: "7" })], ["只看免费报名", () => go("contests", { fee: "free" })], ["只看 S / A 级", () => go("contests", { grade: "SA" })], ["复制今日简报", () => copy(briefText(false), "已复制今日简报")], ["切换深浅色", toggleTheme]]
+  const acts = [["打开时间线全景", () => go("timeline")], ["打开待核对队列", () => go("review")], ["今天的上新与截止", () => go("timeline", { mode: "feed" })], ["只看 7 天内截止", () => go("contests", { when: "7" })], ["只看免费报名", () => go("contests", { fee: "free" })], ["只看 S / A 级", () => go("contests", { grade: "SA" })], ["复制今日简报", () => copy(briefText(false), "已复制今日简报")], ["切换深浅色", toggleTheme]]
     .filter(([n]) => !q || n.toLowerCase().includes(q)).map(([n, f]) => ({ t: "act", n, f }));
   let cs;
   if (q) { const ws = q.split(/\s+/); cs = C.map(c => { const nm = c.name.toLowerCase(); return [nm.startsWith(q) ? 3 : nm.includes(q) ? 2 : ws.every(w => hay(c).includes(w)) ? 1 : 0, c]; }).filter(x => x[0]).sort((a, b) => b[0] - a[0] || byDl(a[1], b[1])).slice(0, 12).map(x => ({ t: "c", c: x[1] })); }
@@ -1025,6 +1116,7 @@ document.addEventListener("click", e => {
     if (a === "ics1") { const c = byId.get(curId); if (!c.deadline) return toast("这个赛事的截止日还没公布"); exportICS([c], `deadline-${c.id}.ics`); return toast("已生成日历提醒"); }
     if (a === "share") return copy(location.href.split("#")[0] + `#/c/${encodeURIComponent(curId)}`, "链接已复制");
     if (a === "copybrief") return copy(briefText(false), "已复制，可以直接发群");
+    if (a === "copyreview") return copy(reviewText(), "已复制待核对名单");
     if (a === "copymd") return copy(briefText(true), "已复制 Markdown");
     if (a === "print") return print();
     if (a === "cardgen") return cardRender() ? toast("图片已生成，可保存或复制") : toast("生成失败，换一个尺寸试试");
@@ -1032,7 +1124,8 @@ document.addEventListener("click", e => {
     if (a === "cardcopy") return cardCopy();
     if (a === "caption") return copy(shareCaption(), "配文已复制，发图时一起贴上");
   }
-  const tlk = t.closest("[data-tl]"); if (tlk) { const [k, v] = tlk.dataset.tl.split(":"); if (k === "reset") { go("timeline", {}, true); return; } if (k === "mode" && v === "feed") tlScroll = true; go("timeline", tlClean({ ...tlp(), [k]: v }), true); return; }
+  const jump = t.closest("[data-tljump]"); if (jump) { document.getElementById(jump.dataset.tljump)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  const tlk = t.closest("[data-tl]"); if (tlk) { const [k, v] = tlk.dataset.tl.split(":"); if (k === "reset") { go("timeline", {}, true); return; } if (k === "mode" && v === "feed") tlScroll = true; const p = { ...tlp(), [k]: v }; if (k === "mode" || k === "range") delete p.month; go("timeline", tlClean(p), true); return; }
   const cdk = t.closest("[data-card]"); if (cdk) { const [k, v] = cdk.dataset.card.split(":"); const p = { ...R.params }; p[k] = v; if (p.size === "long") delete p.size; if (p.theme === "light") delete p.theme; go("brief", p, true); return; }
   const f = t.closest("[data-f]"); if (f) { const p = fp(); p[f.dataset.f] = f.dataset.v; go("contests", clean(p), true); return; }
   const vw = t.closest("[data-view]"); if (vw) { P.view = vw.dataset.view; save(); render(false); return; }

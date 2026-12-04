@@ -207,7 +207,9 @@ def normalize(raw, overrides, today):
         r["最高奖金"] = re.sub(r"[，,；;]?\s*各源口径不一", "，各渠道口径不一", prize_raw)
         prize = s(r.get("最高奖金")) or "官方未公布"
         site = clean_url(r.get("官网"), name, "官网")
-        submit = clean_url(r.get("投递链接"), name, "投递链接") or site
+        # 保留「投递链接为空」这一事实，前端会回退到官网并把按钮标成「查看官网」。
+        # 若这里直接用官网补齐，站点就无法暴露缺投递入口的记录，也无法进入待核对队列。
+        submit = clean_url(r.get("投递链接"), name, "投递链接")
         if not site and not submit:
             warn(f"官网与投递链接都为空：{name}")
         desc = public_desc(r.get("赛事说明"))
