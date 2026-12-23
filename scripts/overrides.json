@@ -1,6 +1,6 @@
 {
   "$comment": "数据修正层：records[rid].fix 覆盖原始记录；change_reasons[rid]={text,label} 解释截止日变动（label 替代「待公布」四个字）；cycle_status[rid]=ended 表示本届已结束、下届未公布，默认列表不显示，标「本届已结束」；rolling 表示常年滚动，标「常年开放」。",
-  "updated": "2026-12-02",
+  "updated": "2026-12-23",
   "records": {
     "recvs8rH4WHCdI": {
       "verify": {
@@ -1128,7 +1128,7 @@
       "label": "核对更正"
     },
     "recvs8rH4WUeSB": {
-      "text": "档位：Final；赛道：Best AI Short Film。旧状态「已截止」/2026-12-01 → 新状态「开放征集中」/2026-12-02。FilmFreeway 搜索页 2026-12-02 显示 Submissions Open / Final Deadline: Today；详情页未再提取到 Deadlines 区块，官网 KEY DATTS 为空，按日期保守记 23:59。",
+      "text": "档位：Late Deadline；赛道：Best AI Short Film。旧值 2026-12-02 → 新值 2026-12-31。FilmFreeway 2026-12-23 页 Dates & Deadlines：Opening 07-13 / Regular 09-01 / Late 12-31 / Notification 2027-01-15 / Event 2027-02-05；旧值已过期，按 FF 当前页更新并保持开放。",
       "label": "截止日修正"
     },
     "reczz28HJWV1H4Au": {
@@ -1282,6 +1282,22 @@
     "reczz28fkqgHpkiS": {
       "text": "档位：Badalona Indie Fest 最终2（平台八档）。截止空 → 2026-12-10。投奖平台 id711 时间线：早鸟 04-09 → 最终2 12-10，通知 12-14、活动 12-15~16。",
       "label": "档期补全"
+    },
+    "reczz28gMGDay3CN": {
+      "text": "档位：Earlybird Deadline；赛道：全部类别。旧值 2026-12-04 → 新值 2026-12-25。FilmFreeway 2026-12-23 页整体改期：Opening 2026-12-11 / Earlybird 12-25 / Notification 2027-01-20 / Event 2027-01-31（Saint Paul）。",
+      "label": "截止日修正"
+    },
+    "reczz28gKIPQFZNp": {
+      "text": "档位：当月截止（月度）；赛道：全部类别。旧值 2026-12-21 → 新值 2026-12-23。FilmFreeway 详情页正文明确 \"Submit by DECEMBER 23, you premiere JANUARY 23 if selected\"；旧值 12-21 无来源。",
+      "label": "截止日修正"
+    },
+    "recvtfIGJMaAE5": {
+      "text": "档位：Final Curtain「Final Render」；赛道：全部类别。旧值 2026-12-16 → 新值 2026-12-27。FilmFreeway 检索页末档显示 12-27；旧通知日 2026-12-23 早于新截止，已清空待核实。",
+      "label": "截止日修正"
+    },
+    "reczz28gLZGJsCG0": {
+      "text": "档位：2027 届单一档（FF 搜索页）；赛道：AI 叙事影片与剧集 pilot。旧值 未开放/无截止 → 新值 开放征集中/2026-12-31。FilmFreeway 搜索页显示 Submissions Open，官网 2027 页文案滞后；投递链接补 filmfreeway.com/CinemaShiftFestival。",
+      "label": "状态恢复开放"
     }
   },
   "cycle_status": {
