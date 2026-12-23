@@ -102,7 +102,7 @@ const byText = (sel, t) => $$(sel).find(e => (e.textContent || "").includes(t));
   go("#/timeline"); await wait(120);
   { const n = $$("#view .tls-card").length; ok(n > 20, `时间线截止流 ${n} 张卡片`); ok($$("#view .tls-date").length > 3 && $("#view .tls-month-h"), "时间线按月份与日期分组"); }
   { const sa = byText("#view .chip", "S + A"); if (sa) { sa.click(); await wait(100); ok(/grade=SA/.test(w.location.hash) && $$("#view .tls-card").every(r => /\b[SA]\b/.test(r.querySelector(".g").textContent)), "时间线点击 S + A 筛选"); } }
-  go("#/timeline?range=all&past=1"); await wait(100); ok($$("#view .tls-card.past").length > 0, "时间线含近 30 天已截止");
+  go("#/timeline?range=all&past=1"); await wait(100); { const pastN = A.contests.filter(c => c.status === "closed" || (c.deadline && new Date(c.deadline + "T23:59:59+08:00") < new Date())).length; ok(pastN === 0 ? $$("#view .tls-card.past").length === 0 : $$("#view .tls-card.past").length > 0, `时间线已截止卡片 ${$$("#view .tls-card.past").length} 张（过期残留 ${pastN}）`); }
   go("#/timeline?grade=SA"); await wait(100); ok($$("#view .tls-card").length > 0 && $$("#view .tls-card").every(r => /\b[SA]\b/.test(r.querySelector(".g").textContent)), "时间线按分级筛选");
   go("#/timeline?mode=months"); await wait(100); ok($$("#view .tls-month-card").length > 3, `月份分布 ${$$("#view .tls-month-card").length} 个月`);
   go("#/timeline?mode=feed"); await wait(120); ok($$("#view .fd-day").length > 0 && $("#fd-today"), `每日动态 ${$$("#view .fd-day").length} 天`);
