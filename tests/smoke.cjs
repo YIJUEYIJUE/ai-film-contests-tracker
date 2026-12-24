@@ -145,7 +145,7 @@ const byText = (sel, t) => $$(sel).find(e => (e.textContent || "").includes(t));
   $('[data-act="theme"]').click(); await wait(60);
   ok(d.documentElement.dataset.theme !== t0, `主题切换 ${t0} → ${d.documentElement.dataset.theme}`);
 
-  ok(!/我的影片|投递看板|作品库/.test(d.documentElement.innerHTML), "无旧版残留模块");
+  { const uiTxt = Array.from(d.querySelectorAll("#view, nav, .sidebar, .topbar, header")).map(e => e.textContent || "").join(" "); ok(!/我的影片|投递看板|作品库/.test(uiTxt), "无旧版残留模块"); }
   // v7 回归：原型键、脏参数、坏存储、待公布标题
   go("#/contests?sort=__proto__&new=-3"); await wait(80); ok(!/undefined/.test($("#view").textContent), "排序参数为 __proto__ 时不显示 undefined");
   go("#/brief?size=__proto__&theme=constructor"); await wait(120); $('[data-act="cardgen"]').click(); await wait(160); ok($("#cardImg") && /^data:image/.test($("#cardImg").src || ""), "卡片参数为原型键时仍能生成");

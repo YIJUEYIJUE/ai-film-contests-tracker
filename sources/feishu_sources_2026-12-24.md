@@ -1,6 +1,6 @@
 # 飞书信源表 · 快照 2026-12-24
 
-> 共 **72** 条
+> 共 **73** 条
 
 | 平台 | 名称 | 身份ID | 主页 |
 |---|---|---|---|
@@ -76,3 +76,4 @@
 | 公众号 | AIGC老马 | MzAwMzQ3ODc0Mg== | [主页](https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzAwMzQ3ODc0Mg==) |
 | 公众号 | MANA 全球新媒体艺术平台 | MzI0MDQxNTI2OQ== | [主页](https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=MzI0MDQxNTI2OQ==) |
 | 官网 | FilmDais | filmdais.com | [主页](https://filmdais.com/) |
+| 官网 | AI Contest Info（AI 竞赛目录·含中国区专场） | aicontest.info | [主页](https://aicontest.info/china-only/) |
