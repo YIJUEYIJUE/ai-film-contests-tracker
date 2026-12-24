@@ -1054,6 +1054,120 @@
         "level": "ok",
         "note": "FilmFreeway 官方页 festivals/89165 2026-12-24 核对：Final deadline 2026-12-31，Dragon Award R15,000（限南非）；通知 2027-01-15、影展 2027-02-05~06（目录来源）"
       }
+    },
+    "reczz28pM76YOEkj": {
+      "verify": {
+        "level": "ok",
+        "note": "纳逗Pro官方页+环球网/上证报通稿 2026-12-24 核对：征集截止 2027-01-14 23:59、1-21 公示、2-15 柏林颁奖（02-15 非截止）"
+      }
+    },
+    "reczz28pM76YMrn1": {
+      "verify": {
+        "level": "ok",
+        "note": "官方专题 hd3.jstv.com/zijinaigc 与广电联合会通知 2026-12-24 核对：截止 2027-03-31 24:00、免费、AI 占比≥80%"
+      }
+    },
+    "reczz28pM76YOwE8": {
+      "verify": {
+        "level": "ok",
+        "note": "LibTV 官方活动页 libtv.com/activity/81 2026-12-24 实测活动时间 12.15–2027.01.10，现金与积分规则见 AITOP100 专题"
+      }
+    },
+    "reczz28pM76YMMbF": {
+      "verify": {
+        "level": "ok",
+        "note": "官方活动页可达（海报图片）；档期与奖金取自 AITOP100 专题（12-16~12-30、$47,000 现金+灵感值）"
+      }
+    },
+    "reczz28pM76YOcsw": {
+      "verify": {
+        "level": "ok",
+        "note": "官方活动页可达（海报图片）；档期与奖金取自 AITOP100 专题（12-14~12-28、$25,000 现金+灵感值）"
+      }
+    },
+    "reczz28pM79KqPz2": {
+      "verify": {
+        "level": "ok",
+        "note": "官方活动页可达（海报图片）；档期取自 AITOP100 专题（12-05~12-25），现金合计 ¥96,208"
+      }
+    },
+    "reczz28pM79KnCGc": {
+      "verify": {
+        "level": "ok",
+        "note": "官方活动页链接可达（前端渲染）；档期取自 AITOP100 专题（12-11 20:00~12-31 23:59）"
+      }
+    },
+    "reczz28pM79KpV8J": {
+      "verify": {
+        "level": "ok",
+        "note": "官方站 runninghub.cn/mv/site 2026-12-24 核对：征集 2026.12.21 10:00–2027.01.14"
+      }
+    },
+    "reczz28pM79Kpv2l": {
+      "verify": {
+        "level": "ok",
+        "note": "开封城墙官方征稿（邮箱 kfcqjqaigc@163.com，截止 2027-02-20 24:00）与中国经济新闻网启动稿一致"
+      }
+    },
+    "reczz28pM79Ko7vL": {
+      "verify": {
+        "level": "ok",
+        "note": "官网 aigcasia.org 2026-12-24 核对：优先报名 12-31 23:59 UTC+8 截止，作品提交至 2027-03-31；奖金为港币 HK$110,000"
+      }
+    },
+    "reczz28pM7Br0oJ3": {
+      "verify": {
+        "level": "ok",
+        "note": "官方指定投稿平台 AITOP100 专题页与征集全文一致：2026-12-14~2027-02-14，免费"
+      }
+    },
+    "reczz28pM7Br2woo": {
+      "verify": {
+        "level": "ok",
+        "note": "新片场官方活动页 wonderlab2027 2026-12-24 直接读取：截稿 2027-01-10 23:59；版权三方共有、授权永久"
+      }
+    },
+    "reczz28pM7Br3Igt": {
+      "verify": {
+        "level": "ok",
+        "note": "温州新闻网官方发布全文核对：2026-12-01~12-31 征集，SeeBay 确权；投递页可打开"
+      }
+    },
+    "reczz28pM7Br0cT7": {
+      "verify": {
+        "level": "ok",
+        "note": "温州新闻网官方发布全文核对：征集 2026-12-02~2027-01-15、7 万元现金奖池、须 SeeBay 确权"
+      }
+    },
+    "reczz28pM7BqzXWi": {
+      "verify": {
+        "level": "ok",
+        "note": "中国宁波网甬派官方启动稿与征集令核对；季度滚动征集至 2027-08（初赛窗口），投稿邮箱 aichuangningbo@163.com"
+      }
+    },
+    "reczz28pM7EXMQSy": {
+      "verify": {
+        "level": "ok",
+        "note": "B 站官方专栏 cv54303293 核对：2026-12-10~12-31 投稿、Q4≥60%、积分奖励"
+      }
+    },
+    "reczz28pM7EXORcm": {
+      "verify": {
+        "level": "ok",
+        "note": "官方活动页（动态渲染）检索全文核对：抖音首发 12-25 22:00、报名 12-25 23:59 截止、免费"
+      }
+    },
+    "reczz28pM7EXLVQ3": {
+      "verify": {
+        "level": "ok",
+        "note": "云南网官方征集令与 12-18 启动稿核对：征集 2026-12-17~2027-04-30、报送邮箱 Qcyn2027@163.com"
+      }
+    },
+    "reczz28pM7EXKgGo": {
+      "verify": {
+        "level": "ok",
+        "note": "官方专区页 aigc.capt.cn 可达；具体截止时间/邮箱取自本地宝整理，已在说明提示投前复核"
+      }
     }
   },
   "change_reasons": {
